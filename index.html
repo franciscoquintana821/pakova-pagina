@@ -1,4 +1,38 @@
 <!doctype html>
+<!--
+  =====================================================================
+  NOTAS PARA QUIENES CONTINÚEN ESTE PROYECTO
+  =====================================================================
+  1. CONTENIDO QUE SE ACTUALIZA SEGUIDO (no hay panel de administración:
+     se edita el código y se vuelve a subir el sitio):
+       · Prensa y Eventos (próximos, ya realizados, notas y sus fotos/videos)
+         → prensa-eventos.js · lista EVENTOS (un solo lugar para todo).
+         Los archivos de fotos/videos van en img/comunidad/ y se enlazan en el campo
+         "medios" de cada evento.
+     Cada archivo tiene arriba un comentario con los campos de cada evento.
+     Los datos marcados con  ejemplo: true  son de muestra: reemplazarlos.
+     La sección se ve sin tarjetas: mosaico de fotos (eventos con "medios")
+     + agenda (eventos sin "medios"). Estilos: prensa-eventos.css.
+
+  2. PENDIENTE · AUDITORÍA DE CÓDIGO (cuando la página esté terminada):
+     Ya se sabe de código huérfano: el carrusel de tickets de Prensa fue
+     reemplazado por prensa-eventos.css, pero sus reglas .pk-prensa__ticket,
+     .pk-prensa__tickets, .pk-prensa__flecha, .pk-prensa__punto(s),
+     .pk-prensa__btn, .pk-prensa__carrusel (ajustes.css · sección 6, y
+     media queries más abajo) ya no tienen HTML. Borrarlas en la auditoría.
+     Revisar cada archivo .html, .css y .js para:
+       · eliminar código que no se usa (reglas, funciones, archivos enteros);
+       · unificar lo repetido (varias hojas de estilo redefinen las mismas
+         reglas con !important: ver principal.css, base.css, ajustes.css,
+         barra-lateral.css, barra-patitas.css, celular.css, portada-compacta.css...);
+       · detectar clases "huérfanas": clases en el CSS que ningún HTML/JS usa,
+         o clases en el HTML/JS sin ninguna regla CSS;
+       · revisar que cada <script> y <link> siga siendo necesario.
+     Antes de borrar algo, buscar su nombre en TODO el proyecto (las clases
+     también se arman desde JS: cursos.js, prensa-eventos.js, visor-medios.js,
+     barra-patitas.js) y probar la página en computadora y en celular.
+  =====================================================================
+-->
 <html lang="es-AR">
   <head>
     <meta charset="utf-8" />
@@ -19,10 +53,9 @@
     <link rel="icon" type="image/png" href="img/pakova-logo-112.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;900&family=Poppins:wght@400;600&display=swap" />
-    <link rel="stylesheet" href="style.css?v=20261120c" />
-    <link rel="stylesheet" href="base.css?v=20261120" />
-    <link rel="stylesheet" href="base.css?v=20261120" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@900&family=Poppins:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="css/general/principal.css?v=hero-botones-3" />
+    <link rel="stylesheet" href="css/general/base.css?v=20261120" />
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const nav = document.querySelector("header");
@@ -30,74 +63,67 @@
           const n = document.createElement("div");
           n.className = "intent-nav";
           n.innerHTML =
-            '<a href="#cursos">Quiero aprender</a><a href="https://wa.me/5493416206812?text=Hola%20Pakova%2C%20me%20gustar%C3%ADa%20ser%20parte%20y%20colaborar.%20%C2%BFC%C3%B3mo%20puedo%20sumarme%3F" target="_blank" rel="noopener noreferrer">Quiero colaborar</a>
-            <a href="#comunidad">Somos una organización </a><a href="#contacto">Contactar</a>';
+            '<a href="#cursos">Quiero aprender</a><a href="https://wa.me/5493416206812?text=Hola%20Pakova%2C%20me%20gustar%C3%ADa%20ser%20parte%20y%20colaborar.%20%C2%BFC%C3%B3mo%20puedo%20sumarme%3F" target="_blank" rel="noopener noreferrer">Quiero colaborar</a><a href="#comunidad">Somos una organización</a><a href="#contacto">Contactar</a>';
           nav.after(n);
         }
       });
     </script>
-    <link rel="stylesheet" href="footer.css?v=20261120" />
-    <link rel="stylesheet" href="conectar.css?v=20261120" />
-    <link rel="stylesheet" href="recorrido.css?v=20261120" />
-    <link rel="stylesheet" href="cursos.css?v=20261120l" />
-    <link rel="stylesheet" href="cambios.css?v=20261125c" />
-    <link rel="stylesheet" href="marca.css?v=20261120d" />
-    <link rel="stylesheet" href="marca.css?v=20261120d" />
-
+    <link rel="stylesheet" href="css/componentes/pie.css?v=20261120" />
+    <link rel="stylesheet" href="css/secciones/comunidad.css?v=20261120" />
+    <link rel="stylesheet" href="css/secciones/recorrido.css?v=20261120" />
+    <link rel="stylesheet" href="css/secciones/cursos.css?v=unido1" />
+    <link rel="stylesheet" href="css/general/ajustes.css?v=unificado1" />
+    <link rel="stylesheet" href="css/general/marca.css?v=puntero1" />
+    <link rel="stylesheet" href="css/secciones/cursos-tipografia.css?v=12" />
+    <link rel="stylesheet" href="css/componentes/barra-lateral.css?v=11" />
+    <link rel="stylesheet" href="css/componentes/logo.css?v=2" />
+    <link rel="stylesheet" href="css/general/portada-compacta.css?v=2" />
+    <link rel="stylesheet" href="css/componentes/barra-patitas.css?v=12" />
+    <link rel="stylesheet" href="css/general/celular.css?v=2" />
+    <link rel="stylesheet" href="css/general/tipografia.css?v=1" />
+    <link rel="stylesheet" href="css/secciones/accenture.css?v=3" />
+    <link rel="stylesheet" href="css/secciones/aliados.css?v=capacita" />
+    <link rel="stylesheet" href="css/secciones/prensa-eventos.css?v=nosotros" />
+    <link rel="stylesheet" href="css/componentes/visor-medios.css?v=compacto2" />
   </head>
   <body>
     <aside class="tech-sidebar">
       <a class="tech-mark" href="#inicio" aria-label="Pakova, volver al inicio">
-        <picture>
-          <source srcset="img/pakova-logo-anim-estatico.png" media="(prefers-reduced-motion: reduce)" />
-          <source srcset="img/pakova-logo-anim.webp" type="image/webp" />
-          <img src="img/pakova-logo-anim.gif" alt="Pakova" width="120" height="120" />
-        </picture>
+        <span class="logo-vivo" data-logo-pakova role="img" aria-label="Pakova"><img src="img/pakova-logo.png" alt="" /></span>
         <img class="tech-mark__word" src="img/pakova-wordmark.png" alt="" width="600" height="127" />
       </a>
       <div class="tech-line"></div>
-      <!-- Navegación: cada link marca la sección que se está viendo (app.js · "Barra lateral").
+      <!-- Navegación: cada link marca la sección que se está viendo (principal.js · "Barra lateral").
            Los ítems con submenú son botones: al apretarlos se abre el mini menú. -->
       <nav aria-label="Navegación principal">
-        <a href="#inicio" data-seccion="inicio">Inicio</a>
+        <a href="#inicio" data-seccion="inicio"><span class="barra-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></span>Inicio</a>
         <div class="tech-grupo">
-          <button class="tech-grupo__boton" type="button" data-seccion="cursos" aria-expanded="false" aria-controls="sub-cursos">
-            Cursos<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" /></svg>
+          <button class="tech-grupo__boton" type="button" data-seccion="cursos" aria-expanded="false" aria-controls="sub-cursos"><span class="barra-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></svg></span>Cursos<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" /></svg>
           </button>
           <div class="tech-sub" id="sub-cursos" hidden>
-            <a href="#file:///media/pakova/MARI/Modificacion%20pagina/FrancoB2/dist/testing-qa-manual.html">Testing QA Manual</a>
-
-
-            <a href="#file:///media/pakova/MARI/Modificacion%20pagina/FrancoB2/dist/cursos/testing-qa-automation.html">Testing QA Automation con IA</a>
-
-            <a href="#file:///media/pakova/MARI/Modificacion%20pagina/FrancoB2/dist/cursos/testing-qa-automation.html">Alfabetización Digital</a>
-
-            <a href="#file:///media/pakova/MARI/Modificacion%20pagina/FrancoB2/dist/cursos/testing-qa-automation.html">Programación Web Inicial</a>
-
-            <a href="#file:///media/pakova/MARI/Modificacion%20pagina/FrancoB2/dist/cursos/testing-qa-automation.html">Testing QA de Videojuegos</a>
-
-            <a href="#file:///media/pakova/MARI/Modificacion%20pagina/FrancoB2/dist/cursos/testing-qa-automation.html">English for QA</a>
-
-            <a href="#file:///media/pakova/MARI/Modificacion%20pagina/FrancoB2/dist/cursos/testing-qa-automation.html">Cursos con Accenture</a>
-
+            <a href="#cursos" data-curso="0">Alfabetización Digital</a>
+            <a href="#cursos" data-curso="1">Testing QA Manual</a>
+            <a href="#cursos" data-curso="2">Testing QA de Videojuegos</a>
+            <a href="#cursos" data-curso="3">Programación Web Inicial</a> 
+            <a href="#cursos" data-curso="4">Testing QA Automation con IA</a>
+            <a href="#cursos" data-curso="5">English for QA</a>
+            <a href="#cursos" data-curso="6">Habilidades Blandas</a>
           </div>
         </div>
-       <div class="tech-grupo">
-          <button class="tech-grupo__boton" type="button" data-seccion="historia" aria-expanded="false" aria-controls="sub-quienes">
-          Quiénes somos<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" /></svg>
-          </button> 
+        <div class="tech-grupo">
+          <button class="tech-grupo__boton" type="button" data-seccion="historia" aria-expanded="false" aria-controls="sub-quienes"><span class="barra-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5a3 3 0 0 1 0 6M18 14.500c2 .8 3 2.800 3 5.500"/></svg></span>Quiénes somos<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" /></svg>
+          </button>
           <div class="tech-sub" id="sub-quienes" hidden>
             <a href="#historia">Nuestra historia</a>
             <a href="#mision">Misión y visión</a>
             <a href="#equipo">Nuestro equipo</a>
           </div>
         </div>
-        <a href="#comunidad" data-seccion="comunidad">Comunidad</a>
-        <a href="#recorrido" data-seccion="recorrido">Recorrido</a>
-        <a href="#prensa" data-seccion="prensa">Prensa y Eventos</a>
-        <a href="#contacto" data-seccion="contacto">Contacto</a>
+        <a href="#comunidad" data-seccion="comunidad"><span class="barra-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span>Comunidad</a>
+        <a href="#recorrido" data-seccion="recorrido"><span class="barra-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg></span>Recorrido</a>
+        <a href="#prensa" data-seccion="prensa"><span class="barra-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5l-8 5zM18 9a4 4 0 0 1 0 6"/></svg></span>Prensa y Eventos</a>
+        <a href="#contacto" data-seccion="contacto"><span class="barra-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>Contacto</a>
       </nav>
-      <div class="tech-pulse"></div>
     </aside>
     <a class="skip" href="#contenido">Ir al contenido</a>
     <header>
@@ -112,42 +138,119 @@
         ><a href="#comunidad">Comunidad</a
         ><a class="nav-cta" href="https://wa.me/5493416206812?text=Hola%20Pakova%2C%20me%20gustar%C3%ADa%20ser%20parte%20y%20colaborar.%20%C2%BFC%C3%B3mo%20puedo%20sumarme%3F" target="_blank" rel="noopener noreferrer">Quiero colaborar</a>
       </nav>
+      <div class="pk-h-redes" aria-label="Redes sociales de Pakova">
+        <a class="pk-h-redes__a pk-h-redes__a--instagram" href="https://instagram.com/pakova.ong" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Pakova" title="Instagram de Pakova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a class="pk-h-redes__a pk-h-redes__a--facebook" href="https://facebook.com/PakovaTesting" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Pakova" title="Facebook de Pakova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+        <a class="pk-h-redes__a pk-h-redes__a--linkedin" href="https://linkedin.com/company/pakova-testing" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Pakova" title="LinkedIn de Pakova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      </div>
+    <!--
+      Botón "Sumate a PAKOVA": va fijo en la cabecera, junto a los demás botones
+      (en celular, principal.js lo pasa a un botón flotante).
+      - Donación: abre Mercado Pago en una pestaña nueva.
+      - Suscripción: abre Mercado Pago en una pestaña nueva.
+    -->
+    <div class="pk-sumate" id="pk-sumate">
+      <div
+        class="pk-sumate__menu"
+        id="pk-sumate-menu"
+        role="menu"
+        aria-label="Opciones para sumarte a PAKOVA"
+        aria-hidden="true"
+        inert
+      >
+        <a
+          class="pk-sumate__item"
+          role="menuitem"
+          tabindex="-1"
+          href="https://link.mercadopago.com.ar/donacionprueba"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span
+            class="pk-sumate__item-icon pk-sumate__item-icon--donate"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </span>
+          <span class="pk-sumate__item-text">
+            <strong>Colaborá con PAKOVA</strong>
+            <small>Ir directo a Mercado Pago</small>
+          </span>
+        </a>
+        <a
+          class="pk-sumate__item pk-sumate__item--highlight"
+          role="menuitem"
+          tabindex="-1"
+          href="https://mpago.la/2ob4NyP"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span
+            class="pk-sumate__item-icon pk-sumate__item-icon--community"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM9 13c-3.3 0-6 1.8-6 4v3h12v-3c0-2.2-2.7-4-6-4Zm7.5 1c-.6 0-1.2.1-1.7.3 1.3.9 2.2 2.2 2.2 3.7v2h4v-2.5c0-2-2-3.5-4.5-3.5Z"
+              />
+            </svg>
+          </span>
+          <span class="pk-sumate__item-text">
+            <strong>Suscribite a nuestra comunidad</strong>
+            <small>Plan <span class="pk-sumate__badge">mensual</span> · Mercado Pago</small>
+          </span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="pk-sumate__toggle"
+        id="pk-sumate-toggle"
+        aria-expanded="false"
+        aria-controls="pk-sumate-menu"
+        aria-haspopup="true"
+      >
+        <span class="pk-sumate__toggle-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM9 13c-3.3 0-6 1.8-6 4v3h12v-3c0-2.2-2.7-4-6-4Zm7.5 1c-.6 0-1.2.1-1.7.3 1.3.9 2.2 2.2 2.2 3.7v2h4v-2.5c0-2-2-3.5-4.5-3.5Z"
+            />
+          </svg>
+        </span>
+        <span class="pk-sumate__toggle-label"
+          >Sumate<span class="pk-sumate__toggle-label-extra"> a PAKOVA</span></span
+        >
+      </button>
+    </div>
     </header>
     <main id="contenido">
       <section class="pk-hero" id="inicio">
         <div class="pk-hero__copy">
           <h1 class="pk-hero__title">
-            Acompañamiento y comunidad<br />
-            para que más personas<br />
-            puedan <span>acercarse<br />al mundo IT.</span>
+            Acompañamiento y comunidad para que más personas puedan <span>acercarse al mundo IT.</span>
           </h1>
           <ul class="pk-hero__list">
-            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></span>Testing QA Manual</li>
+            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></span>Alfabetización Digital</li>
             <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/></svg></span>Testing QA Automation con IA</li>
-            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="9" rx="1.2"/><path d="M3 18h18"/></svg></span>Alfabetización Digital</li>
-            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span>Programación Web Inicial</li>
-            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-1a4 4 0 0 1 4-4Z"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg></span>Testing QA de Videojuegos</li>
-            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></span>English for QA</li>
+            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M4 19c0-3 2-5 5-5s5 2 5 5M16 6a3 3 0 0 1 0 5M17 14c2 .5 3 2.5 3 5"/></svg></span>Testing QA Manual</li>
+            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="9" rx="1.2"/><path d="M3 18h18"/></svg></span>English for QA</li>
+            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span>Testing QA de Videojuegos</li>
+            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-1a4 4 0 0 1 4-4Z"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg></span>Habilidades Blandas</li>
+            <li><span class="pk-hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></span>Programacion Web inicial</li>
           </ul>
           <div class="pk-hero__actions">
             <!-- Formulario de inscripción. Si hay uno específico, reemplazar este link. -->
-            <a class="pk-hero__btn" href="https://docs.google.com/forms/d/e/1FAIpQLScZ3wG4LI7vkohJk_x3ZY5DaHpiyu9P2PjbfgG-m1_cjJ_tHg/viewform" target="_blank" rel="noopener noreferrer">Quiero hacer voluntariado</a>
-            <a class="pk-hero__btn" href="#cursos">Quiero capacitarme</a>
+            <a class="pk-hero__btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc6vkit6KLUNwbyHvi9EIgWlvfSkMksQfC7uMpjd3Z4u-mozQ/viewform" target="_blank" rel="noopener noreferrer">Quiero ser parte</a>
+            <a class="pk-hero__btn pk-hero__btn--empeza" href="#cursos">Empezá hoy</a>
           </div>
         </div>
         <svg class="pk-hero__dots" viewBox="0 0 270 484" aria-hidden="true" focusable="false"><g fill="#ffd600"><circle cx="14" cy="14" r="2.4" opacity="0.10"/><circle cx="14" cy="60" r="2.4" opacity="0.10"/><circle cx="14" cy="424" r="2.4" opacity="0.10"/><circle cx="14" cy="470" r="2.4" opacity="0.10"/><circle cx="38" cy="37" r="3.3" opacity="0.19"/><circle cx="38" cy="82" r="3.3" opacity="0.19"/><circle cx="38" cy="402" r="3.3" opacity="0.19"/><circle cx="38" cy="447" r="3.3" opacity="0.19"/><circle cx="62" cy="14" r="4.3" opacity="0.28"/><circle cx="62" cy="60" r="4.3" opacity="0.28"/><circle cx="62" cy="105" r="4.3" opacity="0.28"/><circle cx="62" cy="379" r="4.3" opacity="0.28"/><circle cx="62" cy="424" r="4.3" opacity="0.28"/><circle cx="62" cy="470" r="4.3" opacity="0.28"/><circle cx="86" cy="37" r="5.2" opacity="0.37"/><circle cx="86" cy="82" r="5.2" opacity="0.37"/><circle cx="86" cy="128" r="5.2" opacity="0.37"/><circle cx="86" cy="356" r="5.2" opacity="0.37"/><circle cx="86" cy="402" r="5.2" opacity="0.37"/><circle cx="86" cy="447" r="5.2" opacity="0.37"/><circle cx="110" cy="60" r="6.2" opacity="0.46"/><circle cx="110" cy="105" r="6.2" opacity="0.46"/><circle cx="110" cy="151" r="6.2" opacity="0.46"/><circle cx="110" cy="333" r="6.2" opacity="0.46"/><circle cx="110" cy="379" r="6.2" opacity="0.46"/><circle cx="110" cy="424" r="6.2" opacity="0.46"/><circle cx="134" cy="82" r="7.2" opacity="0.55"/><circle cx="134" cy="128" r="7.2" opacity="0.55"/><circle cx="134" cy="174" r="7.2" opacity="0.55"/><circle cx="134" cy="310" r="7.2" opacity="0.55"/><circle cx="134" cy="356" r="7.2" opacity="0.55"/><circle cx="134" cy="402" r="7.2" opacity="0.55"/><circle cx="158" cy="105" r="8.1" opacity="0.64"/><circle cx="158" cy="151" r="8.1" opacity="0.64"/><circle cx="158" cy="196" r="8.1" opacity="0.64"/><circle cx="158" cy="288" r="8.1" opacity="0.64"/><circle cx="158" cy="333" r="8.1" opacity="0.64"/><circle cx="158" cy="379" r="8.1" opacity="0.64"/><circle cx="182" cy="128" r="9.0" opacity="0.73"/><circle cx="182" cy="174" r="9.0" opacity="0.73"/><circle cx="182" cy="219" r="9.0" opacity="0.73"/><circle cx="182" cy="265" r="9.0" opacity="0.73"/><circle cx="182" cy="310" r="9.0" opacity="0.73"/><circle cx="182" cy="356" r="9.0" opacity="0.73"/><circle cx="206" cy="151" r="10.0" opacity="0.82"/><circle cx="206" cy="196" r="10.0" opacity="0.82"/><circle cx="206" cy="242" r="10.0" opacity="0.82"/><circle cx="206" cy="288" r="10.0" opacity="0.82"/><circle cx="206" cy="333" r="10.0" opacity="0.82"/><circle cx="230" cy="174" r="10.9" opacity="0.91"/><circle cx="230" cy="219" r="10.9" opacity="0.91"/><circle cx="230" cy="265" r="10.9" opacity="0.91"/><circle cx="230" cy="310" r="10.9" opacity="0.91"/><circle cx="254" cy="196" r="11.9" opacity="1.00"/><circle cx="254" cy="242" r="11.9" opacity="1.00"/><circle cx="254" cy="288" r="11.9" opacity="1.00"/></g></svg>
         <div class="pk-hero__brand">
-          <picture>
-            <source srcset="img/pakova-logo-anim-estatico.png" media="(prefers-reduced-motion: reduce)" />
-            <source srcset="img/pakova-logo-anim.webp" type="image/webp" />
-            <img
-              class="pk-hero__logo"
-              src="img/pakova-logo-anim.gif"
-              alt="Logo de Pakova: una banana con circuitos"
-              width="400"
-              height="400"
-            />
-          </picture>
+          <span class="logo-vivo pk-hero__logo" data-logo-pakova role="img" aria-label="Logo de Pakova: una banana con circuitos"><img src="img/pakova-logo.png" alt="" /></span>
           <img
             class="pk-hero__wordmark"
             src="img/pakova-wordmark.png"
@@ -157,6 +260,10 @@
           />
         </div>
       </section>
+      <div class="manifesto">
+        <span>DE ROSARIO, PARA NUESTRA COMUNIDAD.</span>
+        <p>Aprender. Conectar. Avanzar.</p>
+      </div>
 <!-- Sección 6 · destino del link "#cursos" de la barra de navegación -->
       <section class="pk-cursos" id="cursos" aria-labelledby="cursos-titulo">
 
@@ -165,7 +272,7 @@
           <div>
             <p class="pk-eyebrow">Cursos</p>
             <h2 class="pk-head__title" id="cursos-titulo">
-              Aprender abre puertas,<br>
+              Aprender abre puertas,
               <span>la tecnología abre mundos.</span>
             </h2>
           </div>
@@ -184,6 +291,7 @@
             </ul>
           </div>
         </div>
+
 
         <!--
           Carrusel / abanico de cursos.
@@ -246,12 +354,17 @@
         </div>
 
 
-        <!-- CURSOS CON ACCENTURE (estilos en cambios.css · "Accenture").
+        <!-- CURSOS CON ACCENTURE (estilos en ajustes.css · "Accenture").
              Cursos del portal Learning to Earning, solo para egresados de Pakova.
              Ordenados del más elegido (01) al menos elegido en Latinoamérica. -->
         <div class="pk-acc" id="accenture" aria-labelledby="accenture-titulo">
+          <ol class="pk-acc__pasos" aria-label="Cómo se accede a los cursos con Accenture">
+            <li><span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h7M9 12h5"/></svg></span><small>Paso 1</small><strong>Hacé un curso de Pakova</strong><a href="#cursos">Ver nuestros cursos</a></li>
+            <li><span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6"/></svg></span><small>Paso 2</small><strong>Finalizalo y egresá</strong></li>
+            <li class="paso--meta"><span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg></span><small>Paso 3</small><strong>Se habilitan los cursos con Accenture</strong></li>
+          </ol>
           <div class="pk-acc__head">
-            <p class="pk-acc__eyebrow">En alianza con<img class="pk-acc__logo" src="assets/accenture-logo.svg" alt="Accenture" width="178" height="24" loading="lazy" decoding="async" /></p>
+            <p class="pk-acc__eyebrow">En alianza con<img class="pk-acc__logo" src="img/comunidad/accenture-logo.svg" alt="Accenture" width="178" height="24" loading="lazy" decoding="async" /></p>
             <h3 id="accenture-titulo">Cursos con Accenture</h3>
             <p class="pk-acc__text">Si ya egresaste de un curso de Pakova, podés seguir aprendiendo con el portal <strong>Learning to Earning</strong> de Accenture. Estos son los cursos sobre habilidades digitales y nuevas tecnologías más elegidos en Latinoamérica:</p>
             <p class="pk-acc__aviso">Exclusivo para egresadas y egresados de Pakova</p>
@@ -320,7 +433,7 @@
         </div>
 
       </section>
-      <!-- QUIÉNES SOMOS · historia, significado, misión y visión (estilos en cambios.css · "Quiénes somos") -->
+      <!-- QUIÉNES SOMOS · historia, significado, misión y visión (estilos en ajustes.css · "Quiénes somos") -->
       <section class="section pk-qs" id="historia" aria-labelledby="historia-titulo">
         <div class="pk-qs__head">
           <p class="eyebrow">QUIÉNES SOMOS</p>
@@ -427,12 +540,12 @@
             </p>
           </article>
         </div>
-        <!-- NUESTRO EQUIPO: desplegable (details/summary). Estilos en cambios.css · "Nuestro equipo".
-             Para sumar a alguien: copiar un <li> y poner su foto en assets/equipo/ (160 × 200 px).
+        <!-- NUESTRO EQUIPO: desplegable (details/summary). Estilos en ajustes.css · "Nuestro equipo".
+             Para sumar a alguien: copiar un <li> y poner su foto en img/equipo/ (160 × 200 px).
              Si todavía no hay foto, usar <span class="pk-equipo__inicial">Inicial</span> como en Manu. -->
         <details class="pk-equipo" id="equipo">
           <summary class="pk-equipo__resumen">
-            <span class="pk-equipo__caras" aria-hidden="true"><img src="assets/equipo/mari.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><img src="assets/equipo/juan.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><img src="assets/equipo/flor.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><img src="assets/equipo/anselmo.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>+8</span></span>
+            <span class="pk-equipo__caras" aria-hidden="true"><img src="img/equipo/mari.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><img src="img/equipo/juan.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><img src="img/equipo/flor.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><img src="img/equipo/anselmo.avif" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>+8</span></span>
             <span class="pk-equipo__textos">
               <span class="pk-equipo__eyebrow">Nuestro equipo</span>
               <span class="pk-equipo__titulo">Conocé a las personas detrás de Pakova</span>
@@ -445,43 +558,43 @@
           <div class="pk-equipo__contenido">
             <ul class="pk-equipo__grilla" aria-label="Integrantes del equipo de Pakova">
               <li class="pk-equipo__persona" style="--i: 0">
-                <div class="pk-equipo__foto"><img src="assets/equipo/mari.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/mari.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Mari</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 1">
-                <div class="pk-equipo__foto"><img src="assets/equipo/anto.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/anto.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Anto</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 2">
-                <div class="pk-equipo__foto"><img src="assets/equipo/flor.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/flor.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Flor</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 3">
-                <div class="pk-equipo__foto"><img src="assets/equipo/anderson.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/anderson.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Anderson</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 4">
-                <div class="pk-equipo__foto"><img src="assets/equipo/juan.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/juan.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Juan</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 5">
-                <div class="pk-equipo__foto"><img src="assets/equipo/khamil.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/khamil.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Khamil</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 6">
-                <div class="pk-equipo__foto"><img src="assets/equipo/ismael.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/ismael.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Ismael</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 7">
-                <div class="pk-equipo__foto"><img src="assets/equipo/anselmo.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/anselmo.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Anselmo</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 8">
-                <div class="pk-equipo__foto"><img src="assets/equipo/martin.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/martin.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Martin</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 9">
-                <div class="pk-equipo__foto"><img src="assets/equipo/ignacio.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/ignacio.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Ignacio</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 10">
@@ -489,7 +602,7 @@
                 <p class="pk-equipo__nombre">Manu</p>
               </li>
               <li class="pk-equipo__persona" style="--i: 11">
-                <div class="pk-equipo__foto"><img src="assets/equipo/maxi.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
+                <div class="pk-equipo__foto"><img src="img/equipo/maxi.avif" alt="" width="160" height="200" loading="lazy" decoding="async" /></div>
                 <p class="pk-equipo__nombre">Maxi</p>
               </li>
             </ul>
@@ -531,7 +644,7 @@
           <!-- Nuestra oficina (sede de Pakova) -->
           <li>
             <button class="org-item org-item--sede" type="button" role="tab" id="org-oficina" aria-selected="true" aria-controls="org-panel"
-              data-foto="assets/oficina.avif"
+              data-foto="img/comunidad/oficina.avif"
               data-barrio="Centro"
               data-direccion="Córdoba 1330, piso 7"
               data-desde=""
@@ -544,55 +657,55 @@
           </li>
           <!-- Antártida
                data-barrio / data-direccion / data-desde: ubicación y año de inicio (se muestran en el panel).
-               data-foto:  foto del lugar (ej. assets/antartida.avif). Vacío = se muestra el logo.
+               data-foto:  foto del lugar (ej. img/comunidad/antartida.avif). Vacío = se muestra el logo.
                data-link:  Instagram o sitio (opcional). -->
           <li>
             <button class="org-item" type="button" role="tab" id="org-antartida" aria-selected="false" aria-controls="org-panel"
-              data-foto="assets/foto_antartida.avif"
+              data-foto="img/comunidad/foto_antartida.avif"
               data-barrio="Barrio Antártida"
               data-direccion="Navarro 7600"
               data-desde="2022"
               data-link="">
-              <span class="org-logo org-logo--contain"><img src="assets/vecinal_antartida.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
+              <span class="org-logo org-logo--contain"><img src="img/comunidad/vecinal_antartida.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
               <span class="org-text"><span class="org-type">Vecinal</span><strong class="org-name">Antártida</strong></span>
               <svg class="org-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
             </button>
           </li>
           <!-- Descendientes de Victoria
                data-barrio / data-direccion / data-desde: ubicación y año de inicio (se muestran en el panel).
-               data-foto:  foto del lugar (ej. assets/victoria.avif). Vacío = se muestra el logo.
+               data-foto:  foto del lugar (ej. img/comunidad/victoria.avif). Vacío = se muestra el logo.
                data-link:  Instagram o sitio (opcional). -->
           <li>
             <button class="org-item" type="button" role="tab" id="org-victoria" aria-selected="false" aria-controls="org-panel"
-              data-foto="assets/foto_victoria.avif"
+              data-foto="img/comunidad/foto_victoria.avif"
               data-barrio="Barrio La Lagunita"
               data-direccion="Pasaje 6625 2578"
               data-desde="2022"
               data-link="">
-              <span class="org-logo org-logo--cover"><img src="assets/vecinal_decendiantes_de_victoria.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
+              <span class="org-logo org-logo--cover"><img src="img/comunidad/vecinal_decendiantes_de_victoria.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
               <span class="org-text"><span class="org-type">Vecinal</span><strong class="org-name">Descendientes de Victoria</strong></span>
               <svg class="org-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
             </button>
           </li>
           <!-- Empalme Norte
                data-barrio / data-direccion / data-desde: ubicación y año de inicio (se muestran en el panel).
-               data-foto:  foto del lugar (ej. assets/empalme.avif). Vacío = se muestra el logo.
+               data-foto:  foto del lugar (ej. img/comunidad/empalme.avif). Vacío = se muestra el logo.
                data-link:  Instagram o sitio (opcional). -->
           <li>
             <button class="org-item" type="button" role="tab" id="org-empalme" aria-selected="false" aria-controls="org-panel"
-              data-foto="assets/foto_empalme_norte.avif"
+              data-foto="img/comunidad/foto_empalme_norte.avif"
               data-barrio="Barrio Empalme"
               data-direccion="Génova 6113"
               data-desde="2023"
               data-link="">
-              <span class="org-logo org-logo--cover"><img src="assets/biblioteca_empalme_norte.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
+              <span class="org-logo org-logo--cover"><img src="img/comunidad/biblioteca_empalme_norte.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
               <span class="org-text"><span class="org-type">Biblioteca popular</span><strong class="org-name">Empalme Norte</strong></span>
               <svg class="org-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
             </button>
           </li>
           <!-- NAN Fuego del Sol
                data-barrio / data-direccion / data-desde: ubicación y año de inicio (se muestran en el panel).
-               data-foto:  foto del lugar (ej. assets/nan.avif). Vacío = se muestra el logo.
+               data-foto:  foto del lugar (ej. img/comunidad/nan.avif). Vacío = se muestra el logo.
                data-link:  Instagram o sitio (opcional). -->
           <li>
             <button class="org-item" type="button" role="tab" id="org-nan" aria-selected="false" aria-controls="org-panel"
@@ -601,39 +714,39 @@
               data-direccion="Teraguec 4300"
               data-desde="2024"
               data-link="">
-              <span class="org-logo org-logo--cover"><img src="assets/logo-NAN.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
+              <span class="org-logo org-logo--cover"><img src="img/comunidad/logo-NAN.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
               <span class="org-text"><span class="org-type">Asociación civil</span><strong class="org-name">NAN Fuego del Sol</strong></span>
               <svg class="org-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
             </button>
           </li>
           <!-- San Martín A
                data-barrio / data-direccion / data-desde: ubicación y año de inicio (se muestran en el panel).
-               data-foto:  foto del lugar (ej. assets/san-martin.avif). Vacío = se muestra el logo.
+               data-foto:  foto del lugar (ej. img/comunidad/san-martin.avif). Vacío = se muestra el logo.
                data-link:  Instagram o sitio (opcional). -->
           <li>
             <button class="org-item" type="button" role="tab" id="org-san-martin" aria-selected="false" aria-controls="org-panel"
-              data-foto="assets/foto_san_martin.avif"
+              data-foto="img/comunidad/foto_san_martin.avif"
               data-barrio="Barrio San Martín A"
               data-direccion="Piedras 1400"
               data-desde="2025"
               data-link="">
-              <span class="org-logo org-logo--cover"><img src="assets/vecinal_san_martin.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
+              <span class="org-logo org-logo--cover"><img src="img/comunidad/vecinal_san_martin.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
               <span class="org-text"><span class="org-type">Unión vecinal</span><strong class="org-name">San Martín A</strong></span>
               <svg class="org-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
             </button>
           </li>
           <!-- Creciendo en Comunidad
                data-barrio / data-direccion / data-desde: ubicación y año de inicio (se muestran en el panel).
-               data-foto:  foto del lugar (ej. assets/creciendo.avif). Vacío = se muestra el logo.
+               data-foto:  foto del lugar (ej. img/comunidad/creciendo.avif). Vacío = se muestra el logo.
                data-link:  Instagram o sitio (opcional). -->
           <li>
             <button class="org-item" type="button" role="tab" id="org-creciendo" aria-selected="false" aria-controls="org-panel"
-              data-foto="assets/foto_creciendo.avif"
+              data-foto="img/comunidad/foto_creciendo.avif"
               data-barrio="Barrio Triángulo"
               data-direccion="Cullen 3317"
               data-desde="2025"
               data-link="">
-              <span class="org-logo org-logo--contain"><img src="assets/creciendo.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
+              <span class="org-logo org-logo--contain"><img src="img/comunidad/creciendo.avif" alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
               <span class="org-text"><span class="org-type">Centro comunitario</span><strong class="org-name">Creciendo en Comunidad</strong></span>
               <svg class="org-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
             </button>
@@ -655,7 +768,7 @@
              El número de cada parada se calcula solo (recorrido.js). -->
         <div class="section-heading rc-heading">
           <div>
-            <p class="eyebrow">RECORRIDO</p>
+            <p class="eyebrow">RECORRIO</p>
             <h2 id="recorrido-titulo">Personas, espacios<br /><span>y comunidad.</span></h2>
           </div>
           <div class="rc-intro">
@@ -683,7 +796,7 @@
             <article class="rc-card">
               <div class="rc-body">
                 <div class="rc-top">
-                  <span class="rc-logo rc-logo--contain"><img src="assets/vecinal_antartida.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
+                  <span class="rc-logo rc-logo--contain"><img src="img/comunidad/vecinal_antartida.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
                   <div>
                     <p class="rc-meta"><span class="rc-num"></span><span class="rc-when">2022</span><span>Vecinal</span></p>
                     <h3 class="rc-name">Antártida</h3>
@@ -691,7 +804,7 @@
                 </div>
                 <p class="rc-barrio">Barrio Antártida · Navarro 7600</p>
               </div>
-              <figure class="rc-foto"><img src="assets/alumnos_antartida.avif" data-respaldo="assets/foto_antartida.avif" alt="Alumnos de Pakova en Antártida" width="640" height="360" loading="lazy" decoding="async" /></figure>
+              <figure class="rc-foto"><img src="img/comunidad/alumnos_antartida.avif" data-respaldo="img/comunidad/foto_antartida.avif" alt="Alumnos de Pakova en Antártida" width="640" height="360" loading="lazy" decoding="async" /></figure>
             </article>
           </li>
           <li class="rc-stop rc-parada">
@@ -699,7 +812,7 @@
             <article class="rc-card">
               <div class="rc-body">
                 <div class="rc-top">
-                  <span class="rc-logo"><img src="assets/vecinal_decendiantes_de_victoria.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
+                  <span class="rc-logo"><img src="img/comunidad/vecinal_decendiantes_de_victoria.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
                   <div>
                     <p class="rc-meta"><span class="rc-num"></span><span class="rc-when">2022</span><span>Vecinal</span></p>
                     <h3 class="rc-name">Descendientes de Victoria</h3>
@@ -707,7 +820,7 @@
                 </div>
                 <p class="rc-barrio">Barrio La Lagunita · Pasaje 6625 2578</p>
               </div>
-              <figure class="rc-foto"><img src="assets/alumnos_victoria.avif" data-respaldo="assets/foto_victoria.avif" alt="Alumnos de Pakova en Descendientes de Victoria" width="640" height="360" loading="lazy" decoding="async" /></figure>
+              <figure class="rc-foto"><img src="img/comunidad/alumnos_victoria.avif" data-respaldo="img/comunidad/foto_victoria.avif" alt="Alumnos de Pakova en Descendientes de Victoria" width="640" height="360" loading="lazy" decoding="async" /></figure>
             </article>
           </li>
           <li class="rc-stop rc-parada">
@@ -715,7 +828,7 @@
             <article class="rc-card">
               <div class="rc-body">
                 <div class="rc-top">
-                  <span class="rc-logo"><img src="assets/biblioteca_empalme_norte.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
+                  <span class="rc-logo"><img src="img/comunidad/biblioteca_empalme_norte.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
                   <div>
                     <p class="rc-meta"><span class="rc-num"></span><span class="rc-when">2023</span><span>Biblioteca popular</span></p>
                     <h3 class="rc-name">Empalme Norte</h3>
@@ -723,7 +836,7 @@
                 </div>
                 <p class="rc-barrio">Barrio Empalme · Génova 6113</p>
               </div>
-              <figure class="rc-foto"><img src="assets/alumnos_empalme_norte.avif" data-respaldo="assets/foto_empalme_norte.avif" alt="Alumnos de Pakova en Empalme Norte" width="640" height="360" loading="lazy" decoding="async" /></figure>
+              <figure class="rc-foto"><img src="img/comunidad/alumnos_empalme_norte.avif" data-respaldo="img/comunidad/foto_empalme_norte.avif" alt="Alumnos de Pakova en Empalme Norte" width="640" height="360" loading="lazy" decoding="async" /></figure>
             </article>
           </li>
           <li class="rc-stop rc-parada">
@@ -731,7 +844,7 @@
             <article class="rc-card rc-card--solo">
               <div class="rc-body">
                 <div class="rc-top">
-                  <span class="rc-logo"><img src="assets/logo-NAN.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
+                  <span class="rc-logo"><img src="img/comunidad/logo-NAN.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
                   <div>
                     <p class="rc-meta"><span class="rc-num"></span><span class="rc-when">2024</span><span>Asociación civil</span></p>
                     <h3 class="rc-name">NAN Fuego del Sol</h3>
@@ -746,7 +859,7 @@
             <article class="rc-card">
               <div class="rc-body">
                 <div class="rc-top">
-                  <span class="rc-logo"><img src="assets/vecinal_san_martin.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
+                  <span class="rc-logo"><img src="img/comunidad/vecinal_san_martin.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
                   <div>
                     <p class="rc-meta"><span class="rc-num"></span><span class="rc-when">2025</span><span>Unión vecinal</span></p>
                     <h3 class="rc-name">San Martín A</h3>
@@ -754,7 +867,7 @@
                 </div>
                 <p class="rc-barrio">Barrio San Martín A · Piedras 1400</p>
               </div>
-              <figure class="rc-foto"><img src="assets/alumnos_san_martin.avif" data-respaldo="assets/foto_san_martin.avif" alt="Alumnos de Pakova en San Martín A" width="640" height="360" loading="lazy" decoding="async" /></figure>
+              <figure class="rc-foto"><img src="img/comunidad/alumnos_san_martin.avif" data-respaldo="img/comunidad/foto_san_martin.avif" alt="Alumnos de Pakova en San Martín A" width="640" height="360" loading="lazy" decoding="async" /></figure>
             </article>
           </li>
           <li class="rc-stop rc-parada">
@@ -762,7 +875,7 @@
             <article class="rc-card">
               <div class="rc-body">
                 <div class="rc-top">
-                  <span class="rc-logo rc-logo--contain"><img src="assets/creciendo.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
+                  <span class="rc-logo rc-logo--contain"><img src="img/comunidad/creciendo.avif" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
                   <div>
                     <p class="rc-meta"><span class="rc-num"></span><span class="rc-when">2025</span><span>Centro comunitario</span></p>
                     <h3 class="rc-name">Creciendo en Comunidad</h3>
@@ -770,7 +883,7 @@
                 </div>
                 <p class="rc-barrio">Barrio Triángulo · Cullen 3317</p>
               </div>
-              <figure class="rc-foto"><img src="assets/alumnos_creciendo.avif" data-respaldo="assets/foto_creciendo.avif" alt="Alumnos de Pakova en Creciendo en Comunidad" width="640" height="360" loading="lazy" decoding="async" /></figure>
+              <figure class="rc-foto"><img src="img/comunidad/alumnos_creciendo.avif" data-respaldo="img/comunidad/foto_creciendo.avif" alt="Alumnos de Pakova en Creciendo en Comunidad" width="640" height="360" loading="lazy" decoding="async" /></figure>
             </article>
           </li>
           <!-- Final del recorrido: nuestra oficina -->
@@ -788,34 +901,47 @@
                 <p class="rc-barrio">Centro · Córdoba 1330, piso 7</p>
                 <p class="rc-texto">Nuestra casa en el centro de Rosario: acá damos clases, acompañamos a quienes egresan y planificamos los próximos pasos.</p>
               </div>
-              <figure class="rc-foto"><img src="assets/oficina.avif" alt="Oficina de Pakova" width="640" height="360" loading="lazy" decoding="async" /></figure>
+              <figure class="rc-foto"><img src="img/comunidad/oficina.avif" alt="Oficina de Pakova" width="640" height="360" loading="lazy" decoding="async" /></figure>
             </article>
           </li>
         </ol>
       </section>
-      <!-- PRENSA Y EVENTOS: todo se arma desde la lista EVENTOS de prensa.js
-           (carrusel de tickets + filtros). Estilos: cambios.css · sección 6. -->
+      <!-- PRENSA Y EVENTOS (una sola sección, SIN tarjetas: la protagonista es la imagen)
+           Todo se arma desde la lista EVENTOS de prensa-eventos.js. La sección muestra, sola y
+           principal, la galería (un carrusel de fotos): fotos que al hacer clic abren la ventana de visor-medios.js
+           (fotos deslizables y videos). Los botones de arriba cambian la vista:
+           Galería · Próximos eventos · Prensa (estas dos son listas, sin "medios").
+           Para sumar o cambiar eventos NO hay que tocar este HTML: solo la lista EVENTOS.
+           Estilos: prensa-eventos.css (mosaico y agenda) y visor-medios.css (ventana y filtros). -->
       <section class="section pk-prensa" id="prensa" aria-labelledby="prensa-titulo">
         <div class="section-heading pk-prensa__head">
           <div>
             <p class="eyebrow">PRENSA Y EVENTOS</p>
-            <h2 id="prensa-titulo">Lo que se viene<br /><span>en Pakova.</span></h2>
+            <h2 id="prensa-titulo">Nuestros eventos<br /><span>y novedades.</span></h2>
           </div>
           <div class="pk-prensa__filtros" id="pk-prensa-filtros" role="group" aria-label="Filtrar por tipo"></div>
         </div>
-        <div class="pk-prensa__carrusel" id="pk-prensa-carrusel" role="region" aria-roledescription="carrusel" aria-label="Próximos eventos">
-          <button class="pk-prensa__flecha pk-prensa__flecha--prev" type="button" id="pk-prensa-prev" aria-label="Evento anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
-          <ol class="pk-prensa__tickets" id="pk-prensa-lista" tabindex="0"></ol>
-          <button class="pk-prensa__flecha pk-prensa__flecha--next" type="button" id="pk-prensa-next" aria-label="Evento siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
-          <div class="pk-prensa__puntos" id="pk-prensa-puntos" role="group" aria-label="Elegir evento"></div>
+        <!-- Un solo carrusel para Prensa y Próximos eventos -->
+        <div class="pk-ev__bloque" id="pk-ev-fotos">
+          <div class="pk-ev__carrusel" id="pk-ev-carrusel" role="region" aria-roledescription="carrusel" aria-label="Prensa y eventos">
+            <button class="pk-ev__flecha pk-ev__flecha--prev" type="button" id="pk-ev-prev" aria-label="Anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+            <ul class="pk-ev__mosaico" id="pk-ev-mosaico" tabindex="0"></ul>
+            <button class="pk-ev__flecha pk-ev__flecha--next" type="button" id="pk-ev-next" aria-label="Siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+            <div class="pk-ev__puntos" id="pk-ev-puntos" role="group" aria-label="Elegir foto"></div>
+          </div>
         </div>
+      </section>
+      <!-- ALIADOS · las tarjetas las arma aliados.js (en bucle) -->
+      <section class="pk-aliados" id="aliados" aria-labelledby="aliados-titulo">
+        <h2 id="aliados-titulo">Aliados</h2>
+        <div id="pk-aliados-cinta"></div>
       </section>
     </main>
     <footer class="pk-f" id="contacto">
       <div class="pk-f__wrap pk-f__grid">
         <div class="pk-f__intro">
           <a class="pk-f__brand" href="#inicio" aria-label="Pakova, volver al inicio">
-            <picture><source srcset="img/pakova-logo-anim-estatico.png" media="(prefers-reduced-motion: reduce)"><source srcset="img/pakova-logo-anim.webp" type="image/webp"><img src="img/pakova-logo-anim.gif" alt="Pakova" width="88" height="88" loading="lazy"></picture>
+            <span class="logo-pie" data-logo-pakova role="img" aria-label="Pakova"><img src="img/pakova-logo.png" alt="" width="88" height="88" /></span>
             <span><b><img class="pk-f__wordmark" src="img/pakova-wordmark.png" alt="PAKOVA" width="600" height="127" loading="lazy" decoding="async" /></b><small>APRENDER NOS CONECTA</small></span>
           </a>
           <p class="pk-f__hook">Capacitación tecnológica gratuita, en comunidad.</p>
@@ -849,12 +975,13 @@
         <nav aria-label="Cursos">
           <h3>Cursos</h3>
           <ul class="pk-f__courses">
-            <li><a href="#cursos" data-curso="0">Testing QA Manual</a></li>
-            <li><a href="#cursos" data-curso="1">Testing QA Automation con IA</a></li>
-            <li><a href="#cursos" data-curso="2">Alfabetización Digital</a></li>
-            <li><a href="#cursos" data-curso="3">Programación Web Inicial</a></li>
-            <li><a href="#cursos" data-curso="4">Testing QA de Videojuegos</a></li>
-            <li><a href="#cursos" data-curso="5">English for QA</a></li>
+            <li><a href="#cursos" data-curso="0"></a>Alfabetización Digital</li>
+            <li><a href="#cursos" data-curso="1"></a>Testing QA Manual</li>           
+            <li><a href="#cursos" data-curso="2"></a>Testing QA de Videojuegos</li>
+            <li><a href="#cursos" data-curso="3"></a>Programación Web Inicial</li>
+            <li><a href="#cursos" data-curso="4"></a>Testing QA Automation con IA</li>
+            <li><a href="#cursos" data-curso="5"></a>English for QA</li>           
+            <li><a href="#cursos" data-curso="7"></a>Habilidades Blandas</li>
           </ul>
         </nav>
 
@@ -897,92 +1024,20 @@
       </svg>
     </a>
 
-    <!--
-      Menú flotante: accesos directos.
-      - Donación: abre Mercado Pago en una pestaña nueva.
-      - Suscripción: abre Mercado Pago en una pestaña nueva.
-    -->
-    <div class="pk-sumate" id="pk-sumate">
-      <div
-        class="pk-sumate__menu"
-        id="pk-sumate-menu"
-        role="menu"
-        aria-label="Opciones para sumarte a PAKOVA"
-        aria-hidden="true"
-        inert
-      >
-        <a
-          class="pk-sumate__item"
-          role="menuitem"
-          tabindex="-1"
-          href="https://link.mercadopago.com.ar/donacionprueba"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span
-            class="pk-sumate__item-icon pk-sumate__item-icon--donate"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-              />
-            </svg>
-          </span>
-          <span class="pk-sumate__item-text">
-            <strong>Colaborá con PAKOVA</strong>
-            <small>Ir directo a Mercado Pago</small>
-          </span>
-        </a>
-        <a
-          class="pk-sumate__item pk-sumate__item--highlight"
-          role="menuitem"
-          tabindex="-1"
-          href="https://mpago.la/2ob4NyP"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span
-            class="pk-sumate__item-icon pk-sumate__item-icon--community"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM9 13c-3.3 0-6 1.8-6 4v3h12v-3c0-2.2-2.7-4-6-4Zm7.5 1c-.6 0-1.2.1-1.7.3 1.3.9 2.2 2.2 2.2 3.7v2h4v-2.5c0-2-2-3.5-4.5-3.5Z"
-              />
-            </svg>
-          </span>
-          <span class="pk-sumate__item-text">
-            <strong>Suscribite a nuestra comunidad</strong>
-            <small>Plan <span class="pk-sumate__badge">mensual</span> · Mercado Pago</small>
-          </span>
-        </a>
-      </div>
 
-      <button
-        type="button"
-        class="pk-sumate__toggle"
-        id="pk-sumate-toggle"
-        aria-expanded="false"
-        aria-controls="pk-sumate-menu"
-        aria-haspopup="true"
-      >
-        <span class="pk-sumate__toggle-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM9 13c-3.3 0-6 1.8-6 4v3h12v-3c0-2.2-2.7-4-6-4Zm7.5 1c-.6 0-1.2.1-1.7.3 1.3.9 2.2 2.2 2.2 3.7v2h4v-2.5c0-2-2-3.5-4.5-3.5Z"
-            />
-          </svg>
-        </span>
-        <span class="pk-sumate__toggle-label"
-          >Sumate<span class="pk-sumate__toggle-label-extra"> a PAKOVA</span></span
-        >
-      </button>
-    </div>
-
-    <script src="recorrido.js?v=20261120"></script>
-    <script src="cursos.js?v=20261120"></script>
-    <script src="prensa.js?v=20261125d"></script>
-    <script src="app.js?v=20261120s"></script>
+    <script src="js/secciones/recorrido.js?v=20261120"></script>
+    <script src="js/componentes/logo-dibujo.js?v=unido1"></script>
+    <script src="js/secciones/cursos.js?v=unido1"></script>
+    <script src="js/secciones/prensa-eventos.js?v=sincurso"></script>
+    <script src="js/componentes/visor-medios.js?v=nosotros"></script>
+    <script src="js/general/principal.js?v=20261120t"></script>
+    <script src="js/componentes/barra-lateral.js?v=6"></script>
+    <script src="js/componentes/logo.js?v=1"></script>
+    <script src="js/secciones/cursos-pestanas.js?v=2"></script>
+    <script src="js/componentes/barra-patitas.js?v=9"></script>
+    <script src="js/general/celular.js?v=2"></script>
+    <script src="js/secciones/accenture.js?v=3"></script>
+    <script src="js/secciones/aliados.js?v=negro2"></script>
+    <script src="js/secciones/cursos-posicion.js?v=2"></script>
   </body>
 </html>
