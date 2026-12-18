@@ -1,0 +1,292 @@
+/* ==========================================================================
+   PORTADA · banner deslizable, y accesos directos
+   Estructura inspirada en microsoft.com, con colores y tipografía de Pakova
+   ========================================================================== */
+.pk-portada { background: #000; color: #fff; }
+
+/* ---------- Banner ---------- */
+.pk-portada__pista { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pk-portada__pista::-webkit-scrollbar { display: none; }
+body .pk-portada .pk-hero.pk-portada__ventana { min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+body .pk-portada .pk-hero#portada-cursos { background: radial-gradient(48% 75% at 26% 50%, rgba(255, 214, 0, 0.16), transparent 72%), linear-gradient(120deg, #1b1a12, #121214 45%, #0b0b0d) !important; }
+body .pk-portada .pk-hero.pk-servicios { background: radial-gradient(48% 75% at 26% 50%, rgba(255, 214, 0, 0.12), transparent 72%), linear-gradient(120deg, #17181d, #101013 45%, #0b0b0d) !important; }
+
+/* Sello, como las etiquetas de oferta */
+.pk-gratis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 14px; }
+.pk-gratis strong { padding: 6px 16px; border-radius: 6px; background: #ffd600; color: #000; font: 900 clamp(19px, 1.9vw, 26px) "Montserrat", Arial, sans-serif; line-height: 1.2; box-shadow: 0 8px 28px rgba(255, 214, 0, 0.3); }
+.pk-gratis span { font: 600 15px "Poppins", Arial, sans-serif; color: #fff; }
+
+/* ---------- Ventana de servicios ---------- */
+.pk-servicios__eyebrow { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border: 1px solid #ffd600; border-radius: 6px; font: 600 12px "Poppins", Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd600; }
+body .pk-servicios .pk-hero__title { max-width: none !important; margin: 0 0 12px !important; font-size: clamp(28px, min(2.8vw, 5.5vh), 42px) !important; text-align: left !important; text-wrap: balance; }
+.pk-servicios__bajada { margin: 0 0 12px; font-size: 15.5px; line-height: 1.5; color: #dcdcdc; }
+.pk-servicios__bajada strong { color: #ffd600; }
+.pk-servicios__lista { margin: 0 0 16px; padding: 0; list-style: none; }
+.pk-servicios__lista h3 { margin: 0; font-size: 15.5px; color: #fff; }
+.pk-servicios__lista p { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: #bdbdbd; }
+
+/* Informe de ejemplo: los resultados aparecen uno por uno */
+.pk-informe { position: relative; margin: 0; overflow: hidden; border: 1px solid rgba(255, 214, 0, 0.35); border-radius: 18px; background: rgba(18, 18, 20, 0.95); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 214, 0, 0.12); }
+.pk-informe::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #ffd600, transparent); animation: pk-escaneo 3.6s linear infinite; }
+@keyframes pk-escaneo { from { top: 0; } to { top: 100%; } }
+.pk-informe figcaption { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font: 700 14px "Poppins", Arial, sans-serif; }
+.pk-informe figcaption em { margin-left: auto; padding: 2px 10px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; font-size: 11px; font-style: normal; color: #cfcfcf; }
+.pk-informe__punto { width: 10px; height: 10px; border-radius: 50%; background: #ffd600; }
+.pk-informe ul { margin: 0; padding: 6px 18px; list-style: none; }
+.pk-informe li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); font-size: 14.5px; }
+.pk-informe li b { padding: 4px 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.pk-informe__ok { border: 1px solid rgba(94, 214, 132, 0.6); color: #7ee2a0; }
+.pk-informe__ok::before { content: "✓ "; }
+.pk-informe__mal { background: #ffd600; color: #121212; }
+.pk-informe__mal::before { content: "! "; }
+.pk-informe > p { margin: 0; padding: 12px 18px 18px; font-size: 14px; line-height: 1.5; color: #cfcfcf; }
+.pk-informe > p strong { color: #fff; }
+.activa .pk-informe li { animation: pk-fila 0.5s ease both; animation-delay: calc(var(--n) * 0.55s + 0.4s); }
+@keyframes pk-fila { from { opacity: 0; transform: translateX(18px); } }
+
+.pk-informe::before { opacity: 0.35; }
+
+/* ---------- Controles debajo del banner ---------- */
+.pk-portada__controles { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 5%; }
+.pk-portada__centro { display: flex; align-items: center; gap: 18px; }
+.pk-portada__tabs { display: flex; gap: 16px; }
+body .pk-portada__controles button { border: 0; background: none; color: #9a9a9a; cursor: pointer; font: 700 13px "Poppins", Arial, sans-serif; transition: color 0.2s, background 0.2s, transform 0.2s; }
+body .pk-portada__controles button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+body .pk-portada__controles [role="tab"] { width: 92px; padding: 6px 0; }
+body .pk-portada__controles [role="tab"] > i { display: block; position: relative; height: 3px; margin-top: 6px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
+body .pk-portada__controles [aria-selected="true"] { color: #fff; }
+.pk-portada__avance { position: absolute; inset: 0; background: #ffd600; transform-origin: left; transform: scaleX(0); }
+[aria-selected="true"] .pk-portada__avance { animation: pk-avance 8s linear forwards; }
+@keyframes pk-avance { to { transform: scaleX(1); } }
+.pk-portada.en-pausa .pk-portada__avance,
+.pk-portada.fuera .pk-portada__avance,
+.pk-portada:has(.pk-portada__pista :is(a:hover, a:focus-visible)) .pk-portada__avance { animation-play-state: paused; }
+body .pk-portada__controles .pk-portada__flecha,
+body .pk-portada__controles .pk-portada__pausa { display: grid; place-items: center; flex: none; border: 2px solid #ffd600; color: #ffd600; }
+body .pk-portada__controles .pk-portada__flecha { width: 44px; height: 44px; border-radius: 50%; }
+body .pk-portada__controles .pk-portada__pausa { width: 36px; height: 36px; border-radius: 10px; }
+body .pk-portada__controles .pk-portada__flecha:hover,
+body .pk-portada__controles .pk-portada__pausa:hover { background: #ffd600; color: #121212; transform: translateY(-2px); }
+.pk-portada__flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.pk-portada__pausa svg { width: 16px; height: 16px; fill: currentColor; }
+.pk-portada__pausa .pk-ico-play, .en-pausa .pk-ico-pausa { display: none; }
+.en-pausa .pk-ico-play { display: inline; }
+
+/* ---------- Acciones principales ---------- */
+.pk-acciones { display: flex; justify-content: center; gap: 16px; padding: 16px 5%; }
+body .pk-acciones .pk-hero__btn { flex: 1; max-width: 420px; min-height: 76px; justify-content: center; gap: 14px; text-align: left; white-space: normal; }
+.pk-acciones svg { flex: none; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pk-acciones strong { display: block; font-size: clamp(17px, 1.6vw, 23px); line-height: 1.2; }
+.pk-acciones small { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+
+@media (min-width: 801px) {
+  body .pk-portada .pk-hero.pk-portada__ventana { display: grid !important; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) !important; align-items: center !important; gap: clamp(24px, 4vw, 64px) !important; min-height: max(460px, calc(100vh - 170px)) !important; padding: clamp(16px, 3vh, 40px) 6% !important; }
+  /* Imagen a la izquierda, texto a la derecha */
+  body .pk-portada #portada-cursos .pk-hero__brand { order: -1; }
+  body .pk-portada #portada-cursos .pk-hero__copy { gap: 0; max-width: 700px !important; }
+  body .pk-portada .pk-hero.pk-servicios { display: flex !important; justify-content: center; }
+  .pk-servicios__caja { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 4vw, 64px); width: 100%; }
+  .pk-informe { order: -1; }
+}
+@media (min-width: 801px) and (max-height: 760px) {
+  .pk-servicios__eyebrow { margin-bottom: 8px; }
+  .pk-servicios__bajada { margin-bottom: 8px; font-size: 14.5px; }
+  .pk-servicios__lista { margin-bottom: 10px; }
+  .pk-informe li { padding: 10px 0; }
+  body .pk-servicios .pk-hero__btn { min-height: 46px; padding-block: 6px; }
+}
+
+@media (max-width: 800px) {
+  /* Las dos ventanas miden lo mismo: la más corta se centra */
+  body .pk-portada .pk-hero.pk-portada__ventana { display: flex !important; flex-direction: column; justify-content: center; }
+  .pk-gratis { justify-content: center; }
+  .pk-servicios__texto { text-align: center; }
+  body .pk-servicios .pk-hero__title { text-align: center !important; }
+  .pk-servicios__lista { text-align: left; margin-bottom: 14px; }
+  .pk-servicios__lista p { display: none; }
+  .pk-servicios__texto .pk-hero__btn { display: flex; margin-bottom: 18px; }
+  .pk-informe { text-align: left; }
+  .pk-informe figcaption { padding-block: 10px; }
+  .pk-informe li { padding: 7px 0; font-size: 13.5px; }
+  .pk-informe > p { padding-block: 8px 12px; font-size: 12.5px; }
+  .pk-portada__controles { padding-inline: 16px; }
+  .pk-portada__flecha { visibility: hidden; position: absolute; }
+  .pk-portada__controles { justify-content: center; }
+}
+
+/* ---------- Portada y Cursos, sin cortes ---------- */
+/* La frase de Rosario queda como un detalle sobre el mismo negro */
+body main > .manifesto {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  align-items: center;
+  gap: 4px 14px !important;
+  padding: 6px 20px 10px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: #000 !important;
+  text-align: center;
+}
+body main > .manifesto span,
+body main > .manifesto p { margin: 0 !important; font-size: 14px !important; letter-spacing: 0.1em; color: #9a9a9a !important; }
+body main > .manifesto p { color: #ffd600 !important; }
+body main > #cursos { background: #000 !important; border-top: 0 !important; }
+
+
+/* La flecha derecha no queda tapada por el botón flotante de WhatsApp */
+@media (min-width: 801px) { .pk-portada__controles { padding-inline: 100px; } }
+
+/* Banner con alto tope, como en la referencia */
+
+@media (min-width: 801px) { body .pk-portada .pk-hero.pk-portada__ventana { min-height: clamp(400px, calc(100vh - 278px), 560px) !important; padding-block: clamp(14px, 2.5vh, 36px) !important; } }
+@media (max-width: 800px) {
+  .pk-acciones { flex-direction: column; gap: 10px; padding: 12px 16px; }
+  body .pk-acciones .pk-hero__btn { flex: none; width: 100%; max-width: none; min-height: 64px; }
+}
+
+/* Botones dentro de la ventana de cursos */
+body .pk-portada #portada-cursos .pk-acciones { justify-content: flex-start; gap: 12px; width: 100%; max-width: 680px; margin: 0; padding: 0; }
+body .pk-portada #portada-cursos .pk-acciones .pk-hero__btn { min-height: 66px; padding: 8px 18px; gap: 12px; }
+body .pk-portada #portada-cursos .pk-acciones strong { font-size: clamp(15px, 1.35vw, 19px); }
+@media (min-width: 801px) { body .pk-portada .pk-hero.pk-portada__ventana { min-height: clamp(460px, calc(100vh - 170px), 620px) !important; } }
+@media (max-width: 800px) {
+  body .pk-portada #portada-cursos .pk-acciones { flex-direction: column; max-width: 420px; margin-inline: auto; }
+  body .pk-portada #portada-cursos .pk-acciones .pk-hero__btn { min-height: 60px; }
+}
+@media (min-width: 801px) {
+  body .pk-portada #portada-cursos .pk-acciones { max-width: 508px; gap: 10px; }
+  body .pk-portada #portada-cursos .pk-acciones .pk-hero__btn { padding: 8px 10px; gap: 8px; letter-spacing: 0; }
+  body .pk-portada #portada-cursos .pk-acciones strong { font-size: 15.5px; white-space: nowrap; }
+  .pk-portada #portada-cursos .pk-acciones svg { width: 24px; height: 24px; }
+}
+
+/* Servicios como ítems, igual que la lista de cursos */
+.pk-servicios__lista li { display: flex; align-items: flex-start; gap: 14px; padding: 6px 0; }
+.pk-servicios__lista .pk-hero__icon { flex: none; }
+
+/* ---------- Header y barra lateral como una sola pieza ---------- */
+@media (min-width: 801px) {
+  body .tech-sidebar,
+  body .tech-sidebar ~ header { background: #000 !important; border: 0 !important; box-shadow: none !important; }
+  body .tech-sidebar::after,
+  body .tech-sidebar ~ header::before,
+  body .tech-sidebar ~ header::after { display: none !important; }
+}
+body .pk-portada .pk-hero#portada-cursos { background: radial-gradient(25% 46% at 26% 50%, rgba(255, 214, 0, 0.17), transparent 100%), #000 !important; }
+body .pk-portada .pk-hero.pk-servicios { background: radial-gradient(25% 46% at 26% 50%, rgba(255, 214, 0, 0.12), transparent 100%), #000 !important; }
+
+/* ---------- Una sola línea bajo el logo y el header ---------- */
+@media (min-width: 801px) {
+  :root { --pk-cabecera: 98px; }
+  body .tech-sidebar { padding-top: 0 !important; }
+  /* El logo ocupa siempre el mismo alto que el header, con el nombre al lado */
+  body .tech-sidebar .tech-mark { display: flex !important; flex: none; align-items: center; justify-content: center; gap: 10px; width: 100% !important; height: calc(var(--pk-cabecera) - 1px); margin: 0 !important; }
+  body .tech-sidebar .tech-mark .logo-vivo { flex: none; width: 54px !important; max-width: none !important; margin: 0 !important; }
+  body .tech-sidebar .tech-mark .tech-mark__word { width: 128px !important; }
+  body .tech-sidebar .tech-line { display: block !important; flex: none; height: 1px; margin: 0 -11px 14px !important; background: rgba(255, 214, 0, 0.55) !important; animation: none !important; }
+  body .tech-sidebar ~ header { box-sizing: border-box; height: var(--pk-cabecera); min-height: 0 !important; padding-block: 0 !important; align-items: center; border-bottom: 1px solid rgba(255, 214, 0, 0.55) !important; }
+}
+
+/* Sin líneas bajo el logo ni bajo el header */
+body .tech-sidebar .tech-line { display: none !important; }
+body .tech-sidebar ~ header { border-bottom: 0 !important; }
+
+/* Cursos en orden de arriba hacia abajo: primero la columna izquierda */
+body .pk-portada .pk-hero__list { grid-auto-flow: column; grid-template-rows: repeat(4, auto); }
+
+/* "Sumate" es un enlace; "Colaborá" va a la izquierda del header */
+body a.pk-sumate__toggle { text-decoration: none; }
+body .pk-colabora { gap: 10px; min-height: 48px; padding: 8px 22px; font-size: 15px; }
+.pk-colabora svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+body header > .pk-colabora { margin: 0; }
+body header > .pk-sumate { margin: 0 auto 0 0 !important; }
+body .pk-portada #portada-cursos .pk-acciones > .pk-colabora { flex: none; min-height: 52px; }
+@media (min-width: 801px) { body .pk-portada #portada-cursos .pk-acciones .pk-hero__btn { flex: 0 1 340px; } }
+
+/* "Inscribirme": más chico y centrado debajo de la lista, un poco a la derecha */
+@media (min-width: 801px) {
+  body .pk-portada #portada-cursos .pk-acciones { justify-content: center; }
+  body .pk-portada #portada-cursos .pk-acciones .pk-hero__btn { flex: 0 1 280px; min-height: 54px; padding-block: 6px; }
+  body .pk-portada #portada-cursos .pk-acciones strong { font-size: 14.5px; }
+  .pk-portada #portada-cursos .pk-acciones svg { width: 21px; height: 21px; }
+  .pk-portada #portada-cursos .pk-acciones small { font-size: 12px; }
+}
+
+/* Celular: los controles van a la izquierda para que no los tapen los botones flotantes */
+@media (max-width: 800px) {
+  body .pk-portada__controles { justify-content: flex-start; padding-inline: 16px; }
+  body .pk-portada__centro, body .pk-portada__tabs { gap: 10px; }
+  body .pk-portada__controles [role="tab"] { width: 72px; }
+}
+
+/* Botón "Solicitar un servicio" */
+@media (min-width: 801px) { body .pk-servicios .pk-hero__btn { min-height: 56px; padding: 8px 28px; } }
+body .pk-servicios .pk-hero__btn { font-size: 17px; }
+
+/* Los cursos de la lista son enlaces a su tarjeta */
+.pk-hero__list a { display: flex; align-items: center; gap: inherit; color: inherit; text-decoration: none; transition: color 0.2s, transform 0.2s; }
+.pk-hero__list a::after { content: "→"; margin-left: 4px; color: #ffd600; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; }
+.pk-hero__list a:hover, .pk-hero__list a:focus-visible { color: #ffd600; transform: translateX(3px); }
+.pk-hero__list a:hover::after, .pk-hero__list a:focus-visible::after { opacity: 1; transform: none; }
+.pk-hero__list a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.pk-hero__list a:hover .pk-hero__icon { background: #ffd600; }
+.pk-hero__list a:hover .pk-hero__icon svg { stroke: #121212; }
+@media (hover: none) { .pk-hero__list a::after { display: none; } }
+
+
+/* Ventana de cursos: texto a la izquierda y logo de Pakova a la derecha */
+@media (min-width: 801px) {
+  body .pk-portada .pk-hero#portada-cursos { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) !important; }
+  body .pk-portada #portada-cursos .pk-hero__brand { order: 0; }
+  body .pk-portada .pk-hero#portada-cursos { background: radial-gradient(25% 46% at 74% 50%, rgba(255, 214, 0, 0.17), transparent 100%), #000 !important; }
+}
+
+/* ==========================================================================
+   CORRECCIONES DE ERRORES (diciembre 2026)
+   ========================================================================== */
+
+/* ---- 1. Hover sin temblor ----
+   Antes los botones y tarjetas SUBÍAN al pasar el mouse. Con el cursor en el borde
+   de abajo, el elemento se alejaba, se perdía el hover, volvía a bajar y se repetía
+   (se veía como un temblor). Ahora se levanta 1 px y crece un poco: el borde de
+   abajo no sube, así que el cursor siempre queda adentro. */
+body .pk-hero__btn:hover,
+.pk-f__btn:hover,
+.pk-ev__btn:hover,
+.tab-egreso:hover,
+body .cursos-pestanas button:hover,
+body .pk-portada__controles .pk-portada__flecha:hover,
+body .pk-portada__controles .pk-portada__pausa:hover,
+.pk-h-redes__a:hover,
+.pk-h-redes__a:focus-visible,
+.pk-sumate__toggle:hover,
+.pk-gal__mini button:hover,
+body .tech-mark:hover { transform: translateY(-1px) scale(1.04); }
+.pk-qs__card:hover { transform: translateY(-1px) scale(1.012); }
+/* Tarjetas de Prensa: la que se levanta es la tarjeta, pero el que detecta el mouse
+   es su casillero (<li>), que no se mueve */
+.pk-ev__foto:hover,
+.pk-ev__foto:focus-visible { transform: none; }
+.pk-ev__mosaico li:hover .pk-ev__foto,
+.pk-ev__mosaico li:focus-within .pk-ev__foto { transform: translateY(-6px); }
+
+/* ---- 2. El pie no queda tapado por los botones flotantes (celular) ---- */
+@media (max-width: 800px) {
+  .pk-f { padding-bottom: 88px; }
+}
+
+/* ---- 3. Puntitos del Recorrido más fáciles de tocar (celular) ----
+   El punto se ve igual de chico, pero la zona táctil es de 24 px y no se pisan */
+@media (max-width: 800px) {
+  #recorrido .rc-puntos { gap: 14px; }
+  #recorrido .rc-punto { position: relative; width: 10px; height: 10px; }
+  #recorrido .rc-punto::before { content: ""; position: absolute; inset: -7px; }
+  #recorrido .rc-punto[aria-current="true"] { width: 26px; }
+}
+
+/* ---- 4. Aviso para quien navega sin JavaScript ---- */
+.pk-sin-js { max-width: 760px; margin: 0 auto 24px; padding: 18px 22px; border: 1px dashed rgba(255, 214, 0, 0.5); border-radius: 14px; color: #e6e6e6; font-size: 15px; line-height: 1.5; }
+.pk-sin-js p { margin: 0 0 10px; }
+.pk-sin-js ul { margin: 0; padding-left: 20px; }
+.pk-sin-js a { color: #ffd600; }

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E1E1E"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(230 150) scale(220 170)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD600" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFD600" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#FFFFFF" fill-opacity=".09"/>
+    </pattern>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg)"/>
+  <rect width="480" height="300" fill="url(#dots)"/>
+  <rect width="480" height="300" fill="url(#glow)"/>
+
+  <!-- Ventana de terminal -->
+  <rect x="96" y="72" width="258" height="162" rx="20" fill="#121212" stroke="#FFD600" stroke-width="5"/>
+  <path d="M96 112h258" stroke="#FFD600" stroke-width="3" opacity=".35"/>
+  <g fill="#FFD600">
+    <circle cx="120" cy="92" r="6"/>
+    <circle cx="140" cy="92" r="6" opacity=".65"/>
+    <circle cx="160" cy="92" r="6" opacity=".4"/>
+  </g>
+
+  <!-- Líneas de código -->
+  <g fill="#FFD600">
+    <rect x="120" y="134" width="118" height="11" rx="5.5" opacity=".85"/>
+    <rect x="120" y="158" width="176" height="11" rx="5.5" opacity=".55"/>
+    <rect x="120" y="182" width="92" height="11" rx="5.5" opacity=".4"/>
+  </g>
+
+  <!-- Prompt >_ -->
+  <path d="M120 202l14 10-14 10" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="146" y="216" width="30" height="7" rx="3.5" fill="#FFD600"/>
+
+  <!-- Engranaje -->
+  <g transform="translate(392 226)">
+    <circle r="36" fill="#000000"/>
+    <g fill="#FFD600">
+      <rect x="-7" y="-40" width="14" height="20" rx="5"/>
+      <rect x="-7" y="-40" width="14" height="20" rx="5" transform="rotate(45)"/>
+      <rect x="-7" y="-40" width="14" height="20" rx="5" transform="rotate(90)"/>
+      <rect x="-7" y="-40" width="14" height="20" rx="5" transform="rotate(135)"/>
+      <rect x="-7" y="-40" width="14" height="20" rx="5" transform="rotate(180)"/>
+      <rect x="-7" y="-40" width="14" height="20" rx="5" transform="rotate(225)"/>
+      <rect x="-7" y="-40" width="14" height="20" rx="5" transform="rotate(270)"/>
+      <rect x="-7" y="-40" width="14" height="20" rx="5" transform="rotate(315)"/>
+    </g>
+    <circle r="25" fill="#FFD600"/>
+    <circle r="10" fill="#000000"/>
+  </g>
+</svg>

@@ -1,0 +1,429 @@
+/* CONECTAR — sección de organizaciones aliadas */
+#comunidad {
+  --org-surface: #121212;
+  --org-surface-hover: rgba(255, 255, 255, 0.06);
+  --org-border: rgba(255, 255, 255, 0.1);
+  --org-text: #ffffff;
+  --org-text-2: rgba(255, 255, 255, 0.75);
+  --org-accent: #ffd600;
+  --org-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+#comunidad > * {
+  max-width: 1280px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#comunidad .conectar-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end !important;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+#comunidad .conectar-heading h2 {
+  margin: 0;
+}
+#comunidad .conectar-intro {
+  justify-self: end;
+  max-width: 500px;
+  display: grid;
+  gap: 20px;
+}
+#comunidad .conectar-intro > p {
+  margin: 0;
+  color: var(--org-text-2) !important;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Explorador: panel con foto + lista de organizaciones */
+#comunidad .org-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+#comunidad .org-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+#comunidad .org-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 48px 14px 16px;
+  background: var(--org-surface);
+  border: 1px solid var(--org-border);
+  border-radius: 12px;
+  color: var(--org-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms var(--org-ease), background-color 150ms var(--org-ease);
+}
+#comunidad .org-item:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: var(--org-surface-hover);
+}
+#comunidad .org-item[aria-selected="true"] {
+  border-color: var(--org-accent);
+  background: var(--org-surface-hover);
+}
+#comunidad .org-item:focus-visible {
+  outline: 2px solid var(--org-accent);
+  outline-offset: 3px;
+}
+#comunidad .org-chevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  fill: none;
+  stroke: var(--org-text-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 150ms var(--org-ease), stroke 150ms var(--org-ease);
+}
+#comunidad .org-item[aria-selected="true"] .org-chevron {
+  stroke: var(--org-accent);
+  transform: translateX(-3px) rotate(180deg);
+}
+
+/* Logo: todos en el mismo círculo blanco */
+#comunidad .org-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+#comunidad .org-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+#comunidad .org-logo--contain img {
+  object-fit: contain;
+  padding: 6px;
+}
+#comunidad .org-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+#comunidad .org-type {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--org-text-2);
+}
+#comunidad .org-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--org-text) !important;
+}
+
+/* Panel */
+#comunidad .org-panel {
+  position: sticky;
+  top: 110px;
+  background: var(--org-surface);
+  border: 1px solid var(--org-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+#comunidad .org-panel__media {
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  position: relative;
+}
+#comunidad .org-panel__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+#comunidad .org-panel.has-foto .org-panel__foto {
+  display: block;
+}
+#comunidad .org-panel__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #121212 0, #000000 70%);
+}
+#comunidad .org-panel.has-foto .org-panel__placeholder {
+  display: none;
+}
+#comunidad .org-panel__placeholder .org-logo {
+  width: 120px;
+  height: 120px;
+}
+#comunidad .org-panel__placeholder .org-logo--contain img {
+  padding: 14px;
+}
+#comunidad .org-panel__body {
+  padding: 24px 28px 28px;
+}
+#comunidad .org-panel__type {
+  margin: 0 0 6px;
+}
+#comunidad .org-panel__name {
+  margin: 0 0 20px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--org-text);
+}
+#comunidad .org-panel__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px 20px;
+  margin: 0 0 20px;
+}
+#comunidad .org-panel__meta-item[hidden] {
+  display: none;
+}
+#comunidad .org-panel__meta dt {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--org-accent) !important;
+}
+#comunidad .org-panel__meta dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--org-text) !important;
+}
+#comunidad .org-panel__map {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--org-accent);
+}
+#comunidad .org-panel__map:hover,
+#comunidad .org-panel__map:focus-visible {
+  color: var(--org-accent);
+}
+#comunidad .org-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--org-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--org-accent);
+  padding-bottom: 2px;
+}
+#comunidad .org-panel__link[hidden] {
+  display: none;
+}
+#comunidad .org-panel__link svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Entrada del contenido al cambiar de organización */
+#comunidad .org-panel__media > *,
+#comunidad .org-panel__body {
+  transition: opacity 250ms var(--org-ease), transform 250ms var(--org-ease);
+}
+#comunidad .org-panel:not(.is-in) .org-panel__media > *,
+#comunidad .org-panel:not(.is-in) .org-panel__body {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: none;
+}
+
+/* Llamado final */
+#comunidad .conectar-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+#comunidad .conectar-cta p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--org-text-2);
+}
+#comunidad .conectar-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--org-text);
+  border-radius: 999px;
+  color: var(--org-text);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms var(--org-ease), color 150ms var(--org-ease),
+    border-color 150ms var(--org-ease);
+}
+#comunidad .conectar-cta__link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#comunidad .conectar-cta__link:hover {
+  background: var(--org-accent);
+  border-color: var(--org-accent);
+  color: #000;
+}
+#comunidad .conectar-cta__link:focus-visible {
+  outline: 2px solid var(--org-accent);
+  outline-offset: 3px;
+}
+
+/* Celular: el panel se abre debajo de la organización elegida */
+@media (max-width: 800px) {
+  #comunidad .conectar-heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  #comunidad .conectar-intro {
+    justify-self: start;
+  }
+  #comunidad .conectar-intro > p {
+    font-size: 16px;
+  }
+  #comunidad .org-explorer {
+    display: block;
+  }
+  #comunidad .org-panel {
+    position: static;
+    margin-top: -1px;
+    border-color: var(--org-accent);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+  #comunidad .org-list li:has(.org-panel) .org-item {
+    border-radius: 12px 12px 0 0;
+  }
+  #comunidad .org-item[aria-selected="true"] .org-chevron {
+    transform: rotate(90deg);
+  }
+  #comunidad .org-panel__body {
+    padding: 18px 18px 22px;
+  }
+  #comunidad .org-panel__name {
+    display: none;
+  }
+  #comunidad .org-panel__type {
+    display: none;
+  }
+    #comunidad .org-panel__placeholder .org-logo {
+    width: 88px;
+    height: 88px;
+  }
+  #comunidad .conectar-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #comunidad .conectar-cta__link {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #comunidad * {
+    transition: none !important;
+  }
+  #comunidad .org-panel:not(.is-in) .org-panel__media > *,
+  #comunidad .org-panel:not(.is-in) .org-panel__body {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Nuestra oficina: tarjeta destacada en amarillo --- */
+#comunidad .org-item--sede {
+  min-height: 92px;
+  padding-right: 120px;
+  background: #ffd600;
+  border: 2px solid #ffd600;
+  box-shadow: 0 8px 24px rgba(255, 214, 0, 0.18);
+}
+#comunidad li:has(> .org-item--sede) {
+  margin-bottom: 8px;
+}
+#comunidad .org-item--sede:hover {
+  background: #ffdf55;
+  border-color: #ffdf55;
+}
+#comunidad .org-item--sede[aria-selected="true"] {
+  background: #ffd600;
+  border-color: #ffffff;
+}
+#comunidad .org-item--sede .org-type {
+  color: rgba(0, 0, 0, 0.7);
+}
+#comunidad .org-item--sede .org-name {
+  font-size: 20px;
+  color: #000000 !important;
+}
+#comunidad .org-item--sede .org-logo {
+  width: 60px;
+  height: 60px;
+  background: #000000;
+  box-shadow: none;
+}
+#comunidad .org-item--sede .org-logo--contain img {
+  padding: 4px;
+}
+#comunidad .org-item--sede .org-chevron,
+#comunidad .org-item--sede[aria-selected="true"] .org-chevron {
+  stroke: #000000;
+}
+#comunidad .org-badge {
+  position: absolute;
+  right: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffd600;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Ficha de la oficina: borde amarillo */
+#comunidad .org-panel.is-sede {
+  border-color: #ffd600;
+  box-shadow: 0 0 0 1px #ffd600;
+}
+#comunidad .org-panel.is-sede .org-panel__type {
+  color: #ffd600;
+}

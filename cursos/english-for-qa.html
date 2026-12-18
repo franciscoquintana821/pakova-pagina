@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>English for QA | Pakova</title>
+    <meta
+      name="description"
+      content="Curso gratuito de English for QA: vocabulario técnico, reportes de errores, reuniones y entrevistas para trabajar en equipos internacionales."
+    />
+    <meta property="og:title" content="English for QA | Pakova" />
+    <meta property="og:description" content="Curso gratuito de English for QA: vocabulario técnico, reportes de errores, reuniones y entrevistas para trabajar en equipos internacionales." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Pakova" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="English for QA | Pakova" />
+    <meta name="twitter:description" content="Curso gratuito de English for QA: vocabulario técnico, reportes de errores, reuniones y entrevistas para trabajar en equipos internacionales." />
+
+    <link rel="icon" type="image/png" href="../img/cursos/pakova-logo.png" />
+    <link rel="stylesheet" href="../css/cursos/english-for-qa.css?v=bugs" />
+    <link rel="stylesheet" href="../css/componentes/logo.css?v=1" />
+    <link rel="stylesheet" href="../css/general/tipografia.css?v=1" />
+    <link rel="stylesheet" href="../css/componentes/whatsapp.css?v=1" />
+  </head>
+
+  <body>
+    <!-- BARRA DE PROGRESO DE LECTURA -->
+    <div class="progreso" aria-hidden="true"></div>
+
+    <!-- ENCABEZADO -->
+    <header class="site-header">
+      <div class="contenedor site-header__interior">
+        <a
+          class="logo"
+          href="../index.html#cursos"
+          aria-label="Pakova · Volver a cursos"
+        >
+          <img
+            data-logo-pakova class="logo__imagen"
+            src="../img/cursos/pakova-logo.png"
+            alt="Pakova"
+            width="58"
+            height="58"
+          />
+        </a>
+        <a class="volver" href="../index.html#cursos">← Volver a cursos</a>
+      </div>
+    </header>
+
+    <!-- ÍNDICE DE SECCIONES (escritorio) -->
+    <nav class="indice" aria-label="Secciones del curso">
+      <a class="indice__enlace" href="#al-terminar">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Al terminar</span>
+      </a>
+      <a class="indice__enlace" href="#camino">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Roadmap</span>
+      </a>
+      <a class="indice__enlace" href="#programa">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Programa</span>
+      </a>
+      <a class="indice__enlace" href="#para-quien">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Para quién es</span>
+      </a>
+      <a class="indice__enlace" href="#preguntas">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Preguntas</span>
+      </a>
+    </nav>
+
+    <main>
+      <!-- PORTADA -->
+      <section class="hero">
+        <div class="contenedor hero__grid">
+          <div>
+            <h1 class="titulo">
+              <span class="titulo__linea"
+                ><span class="titulo__palabra">English</span></span
+              >
+              <span class="titulo__linea"
+                ><span class="titulo__palabra titulo__acento"
+                  >for QA</span
+                ></span
+              >
+            </h1>
+
+            <p class="hero__descripcion">
+              Inglés técnico para trabajar en QA, con situaciones reales de
+              trabajo. Curso gratuito.
+            </p>
+
+            <div class="datos">
+              <div class="dato"><span class="dato__texto"><strong><span data-contar="24">24</span></strong> <small>clases</small></span></div>
+              <div class="dato"><span class="dato__texto"><strong><span data-contar="48">48</span><em>h</em></strong> <small>reloj</small></span></div>
+              <div class="dato"><span class="dato__texto"><strong><span data-contar="12">12</span></strong> <small>semanas</small></span></div>
+              <div class="dato dato--practica"><span class="dato__texto"><strong><span data-contar="12">12</span><em>h</em></strong> <small>100% práctica</small></span></div>
+            </div>
+
+            <div class="botones">
+              <a
+                class="boton boton--amarillo"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdSuc9FfoIIKlbeyVtUBWlkIMxNmt1zm6WQbGG8YWelDUOEwA/viewform"
+                target="_blank"
+                rel="noopener"
+              >
+                Preinscripción
+              </a>
+              <a class="boton boton--borde" href="#programa">
+                Ver el programa
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__arte">
+            <img
+              src="../img/cursos/english-for-qa-hero-conversacion.svg?v=20"
+              alt="Conversación en inglés sobre un bug y los pasos para reproducirlo, con el logo de Pakova"
+              width="810"
+              height="810"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ANTES DE EMPEZAR -->
+      <section class="seccion seccion--ficha" id="ficha">
+        <div class="contenedor">
+          <div class="ficha__cabeza revelar">
+            <p class="etiqueta">Antes de empezar</p>
+            <h3 aria-level="2">Lo que tenés que saber del curso</h3>
+          </div>
+
+          <dl class="filas">
+            <div>
+              <dt>Ingreso</dt>
+              <dd>
+                Inglés básico aproximado A2 y nociones de QA.
+                <span>Diagnóstico inicial oral y escrito; desde nivel cero requiere un trayecto previo. Para las nociones de QA, mirá <a href="testing-qa-manual.html">Testing QA Manual</a>.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Objetivo</dt>
+              <dd>Comunicar tareas habituales de testing en inglés con claridad. No promete un salto de nivel completo ni certificación internacional.</dd>
+            </div>
+            <div>
+              <dt>Herramientas</dt>
+              <dd>
+                <ul class="herramientas">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zm0 0v14"/></svg>
+                    Guías de vocabulario
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+                    Audios
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4h4M9 12h6M9 16h6"/></svg>
+                    Documentos QA de práctica
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+                    Grabaciones con consentimiento
+                  </li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- AL TERMINAR -->
+      <section class="seccion" id="al-terminar">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Al terminar</p>
+            <h2>Qué vas a poder hacer</h2>
+          </div>
+
+          <ul class="checklist revelar">
+            <li>Presentarte y describir tu experiencia y tus tareas de QA.</li>
+            <li>Leer historias de usuario y criterios de aceptación.</li>
+            <li>Redactar casos de prueba y reportes de errores claros.</li>
+            <li>Participar en dailies.</li>
+            <li>Escribir mensajes y correos con el contexto necesario.</li>
+            <li>Responder preguntas habituales de una entrevista de QA.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="seccion" id="camino">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Roadmap</p>
+            <h2>Tu camino de aprendizaje</h2>
+            <p class="subtitulo">
+              Estás en <strong>English for QA</strong>, un camino que sale de Testing QA Manual.
+            </p>
+          </div>
+
+          <div class="red">
+            <img class="red__logo" data-logo-pakova data-nodo="logo" src="../img/cursos/pakova-logo.png" alt="" width="60" height="60" />
+            <a class="tabla" data-nodo="alfa" href="alfabetizacion-digital.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l6 3-3 1-1 2.500z"/></svg><strong>Alfabetización Digital</strong>
+            </a>
+            <a class="tabla" data-nodo="prog" href="programacion-web-inicial.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4.500l-4 15"/></svg><strong>Programación Web Inicial</strong>
+            </a>
+            <a class="tabla" data-nodo="manual" href="testing-qa-manual.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.500 10.500l2.200 2.200 4-4.400"/></svg><strong>Testing QA Manual</strong>
+            </a>
+            <a class="tabla tabla--llave" data-nodo="auto" href="testing-qa-automation.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.500M9.500 17h5M2 13v3M22 13v3"/><circle cx="12" cy="3.500" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg><strong>Testing QA Automation con IA</strong>
+            </a>
+            <a class="tabla" data-nodo="blandas" href="habilidades-blandas.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.500" r="3.500"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5a3 3 0 0 1 0 6M18 14.500c2 .800 3 2.800 3 5.500"/></svg><strong>Habilidades Blandas</strong>
+            </a>
+            <div class="tabla tabla--llave" data-nodo="ingeniero">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><strong>QA Engineer</strong>
+            </div>
+            <a class="tabla" data-nodo="juego" href="testing-qa-videojuegos.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5l-.5 4.500a2.300 2.300 0 0 1-4 1.200L15.500 15h-7l-2 2.700a2.300 2.300 0 0 1-4-1.200L2 12a5 5 0 0 1 5-5zM7 9.500v3M5.500 11h3M16 10h.01M18 12h.01"/></svg><strong>Testing QA de Videojuegos</strong>
+            </a>
+            <div class="tabla tabla--actual" data-nodo="ingles" aria-current="page">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M10 7.500H7v6h3M7 10.500h2.500M13.500 13.500v-6l3.500 6v-6"/></svg><strong>English for QA</strong><span class="tabla__aqui">Estás acá</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAMA -->
+      <section class="seccion" id="programa">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Programa</p>
+            <h2>Cómo se organiza el curso</h2>
+            <p class="subtitulo">6 módulos, de los conceptos base a una simulación final.</p>
+          </div>
+
+          <nav class="temario__nav" aria-label="Ir a un módulo del programa">
+            <a href="#modulo-1"><span>01</span> Comunicación</a>
+            <a href="#modulo-2"><span>02</span> Requerimientos</a>
+            <a href="#modulo-3"><span>03</span> Defectos</a>
+            <a href="#modulo-4"><span>04</span> Reuniones</a>
+            <a href="#modulo-5"><span>05</span> Escritura</a>
+            <a href="#modulo-6"><span>06</span> Simulación</a>
+          </nav>
+
+          <ol class="temario revelar">
+            <li id="modulo-1">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">01</span>
+                  </div>
+                  <h3>Comunicación inicial y vocabulario</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 1</span>
+                    <p><strong>Presentación personal y diagnóstico.</strong> Presentarse y describir experiencia o estudios.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 2</span>
+                    <p><strong>Roles y herramientas del equipo.</strong> Usar vocabulario de desarrollo y testing.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 3</span>
+                    <p><strong>Rutinas y presente simple.</strong> Describir tareas habituales de QA.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 4</span>
+                    <p><strong>Preguntas y pedidos de aclaración.</strong> Confirmar instrucciones en una conversación.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-2">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">02</span>
+                  </div>
+                  <h3>Requerimientos y documentación</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 5</span>
+                    <p><strong>Lectura de historias de usuario.</strong> Identificar actores, acciones y objetivos.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 6</span>
+                    <p><strong>Criterios de aceptación y modales.</strong> Distinguir must, should y can según contexto.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 7</span>
+                    <p><strong>Instrucciones y secuencias.</strong> Explicar pasos con conectores claros.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 8</span>
+                    <p><strong>Redacción de casos de prueba.</strong> Escribir precondiciones y resultados esperados.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-3">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">03</span>
+                  </div>
+                  <h3>Reporte de defectos</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 9</span>
+                    <p><strong>Vocabulario de interfaz y fallos.</strong> Describir ubicación y comportamiento.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 10</span>
+                    <p><strong>Pasado y descripción del contexto.</strong> Explicar qué ocurrió y en qué condiciones.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 11</span>
+                    <p><strong>Expected y actual result.</strong> Redactar diferencias sin ambigüedad.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 12</span>
+                    <p><strong>Bug report completo.</strong> Revisar título, pasos, entorno e impacto.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-4">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">04</span>
+                  </div>
+                  <h3>Reuniones de equipo</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 13</span>
+                    <p><strong>Daily y avances.</strong> Comunicar trabajo terminado y siguiente paso.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 14</span>
+                    <p><strong>Bloqueos y pedidos de ayuda.</strong> Explicar obstáculos y solicitar información.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 15</span>
+                    <p><strong>Triage y desacuerdos respetuosos.</strong> Justificar prioridad con evidencia.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 16</span>
+                    <p><strong>Escucha y toma de notas.</strong> Resumir decisiones y confirmar responsables.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-5">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">05</span>
+                  </div>
+                  <h3>Comunicación escrita y profesional</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 17</span>
+                    <p><strong>Mensajes y correos.</strong> Hacer consultas breves y dar contexto.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 18</span>
+                    <p><strong>Estimaciones y compromisos.</strong> Expresar plazos, incertidumbre y límites.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 19</span>
+                    <p><strong>Perfil profesional y experiencia.</strong> Describir un proyecto de QA.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 20</span>
+                    <p><strong>Entrevista práctica.</strong> Responder preguntas habituales con ejemplos.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-6">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">06</span>
+                  </div>
+                  <h3>Simulación final</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 21</span>
+                    <p><strong>Lectura y preparación.</strong> Analizar requerimientos y preparar preguntas.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 22</span>
+                    <p><strong>Prueba y documentación.</strong> Redactar caso y reporte en inglés.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 23</span>
+                    <p><strong>Simulación oral de equipo.</strong> Presentar avances y responder consultas.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 24</span>
+                    <p><strong>Devolución individual.</strong> Comparar con diagnóstico y armar plan de práctica.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="temario__final" id="entrega-final">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad modulo__identidad--final">
+                    <span class="modulo__prefijo">Meta:</span>
+                    <span class="modulo__num" aria-hidden="true">✓</span>
+                  </div>
+                  <h3>Entrega final</h3>
+                  <span class="modulo__meta">Proyecto integrador</span>
+                </div>
+                <p class="modulo__texto">Simulación de trabajo QA: leer requerimientos, escribir un bug y participar en una daily y una conversación de seguimiento.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="temario__nota">Son dos clases por semana de 120 minutos. La actividad indicada forma parte de ese tiempo.</p>
+        </div>
+      </section>
+
+      <!-- PARA QUIÉN ES -->
+      <section class="seccion" id="para-quien">
+        <div class="contenedor animar">
+          <div class="bloque">
+            <p class="etiqueta">Para quién es</p>
+            <h2>Si querés trabajar en equipos que hablan inglés, este curso es para vos</h2>
+            <ul class="lista-puntos revelar">
+              <li>Testers que quieren sumarse a equipos o empresas internacionales.</li>
+              <li>Quienes ya hacen QA y quieren comunicarse con más seguridad.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES -->
+      <section class="seccion" id="preguntas">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Preguntas frecuentes</p>
+            <h2>Lo que suelen preguntarnos</h2>
+          </div>
+
+          <div class="faq animar">
+            <details>
+              <summary>¿Entregan certificado?</summary>
+              <p>
+                Sí, un certificado del curso. Para recibirlo necesitás al menos un 85% de
+                asistencia y aprobar el proyecto final.
+              </p>
+            </details>
+
+            <details>
+              <summary>¿Qué material utilizamos?</summary>
+              <p>
+                Guías de vocabulario, audios y documentos QA de práctica. El material lo
+                proporciona la organización.
+              </p>
+            </details>
+
+            <details>
+              <summary>¿Es un curso de inglés general?</summary>
+              <p>
+                No. Es inglés aplicado al trabajo de QA: vocabulario, reportes,
+                reuniones y entrevistas. No reemplaza un curso general de idioma.
+              </p>
+            </details>
+            <details>
+              <summary>¿Hay edad mínima para cursar?</summary>
+              <p>
+                Sí. Este curso está dirigido a personas mayores de 18 años.
+              </p>
+            </details>
+
+            <details>
+              <summary>¿El curso es gratuito?</summary>
+              <p>
+                Sí. Es gratuito, con acompañamiento y práctica desde la primera
+                clase.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- LLAMADO FINAL -->
+      <section class="cta-final">
+        <div class="contenedor cta-final__interior animar">
+          <div>
+            <h2>¿Querés trabajar en equipos que hablan inglés?</h2>
+            <p>
+              Escribinos y te contamos cuándo abre la próxima convocatoria, cómo
+              es la modalidad y qué necesitás para empezar.
+            </p>
+          </div>
+
+          <div class="cta-final__acciones">
+            <a
+              class="boton boton--amarillo"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdSuc9FfoIIKlbeyVtUBWlkIMxNmt1zm6WQbGG8YWelDUOEwA/viewform"
+              target="_blank"
+              rel="noopener"
+            >
+              Preinscripción
+            </a>
+            <a class="boton boton--borde" href="../index.html#cursos">
+              Ver otros cursos
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PIE -->
+    <footer class="site-footer">
+      <div class="contenedor site-footer__interior">
+        <span>Pakova Testing · Aprendé, practicá y creá.</span>
+        <a href="../index.html#cursos">Volver a cursos ↑</a>
+      </div>
+    </footer>
+
+    <script src="../js/componentes/logo-dibujo.js?v=1" defer></script>
+    <script src="../js/componentes/logo.js?v=1" defer></script>
+    <script src="../js/cursos/curso.js?v=1" defer></script>
+    <script src="../js/cursos/roadmap.js?v=36" defer></script>
+    <a class="pk-wa-float" href="https://wa.me/5493416206812?text=Hola%20Pakova%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20English%20for%20QA" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Pakova por WhatsApp" title="Escribinos por WhatsApp">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </svg>
+    </a>
+  </body>
+</html>

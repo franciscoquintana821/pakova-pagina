@@ -1,0 +1,140 @@
+/* Unión: la sección Cursos conserva las tipografías de su diseño original
+   aunque los estilos generales de la portada definan otras para h2, h3, etc. */
+.pk-cursos .pk-head__title,
+.pk-cursos .pk-course__title,
+.pk-cursos .pk-next h3,
+.pk-cursos .pk-course__title-accent {
+  font-family: var(--pk-display) !important;
+  font-weight: 900 !important;
+}
+
+.pk-cursos .pk-cert,
+.pk-cursos .pk-ruta__titulo,
+.pk-cursos .pk-slider__count {
+  font-family: var(--pk-cond) !important;
+  font-weight: 400 !important;
+}
+
+/* Tarjeta de Habilidades Blandas: aviso de requisito legible.
+   Los estilos generales de la portada agrandaban "Obligatorio: completar"
+   y lo partían en dos líneas. */
+.pk-cursos .pk-requisito small {
+  font-family: var(--pk-cond) !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.3;
+}
+
+.pk-cursos .pk-requisito span {
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* En las tarjetas de atrás (apagadas), texto claro sobre fondo oscuro:
+   el negro sobre amarillo atenuado no se leía */
+.pk-cursos .pk-grid .pk-course:not(.pk-activa) .pk-requisito {
+  background: #000000;
+  border-color: #FFD600;
+  color: #FFFFFF;
+}
+
+.pk-cursos .pk-grid .pk-course:not(.pk-activa) .pk-requisito small,
+.pk-cursos .pk-grid .pk-course:not(.pk-activa) .pk-requisito .pk-svg {
+  color: #FFDF55;
+}
+
+/* La tarjeta de atrás con requisito se apaga menos, para poder leerla */
+.pk-cursos .pk-grid .pk-course[data-curso="habilidades-blandas"]:not(.pk-activa) {
+  filter: brightness(0.95);
+}
+
+/* Pie: el nombre PAKOVA se veía cortado. Heredaba las esquinas redondeadas
+   pensadas para el logo cuadrado, que le comían los bordes a las letras */
+footer.pk-f .pk-f__brand .pk-f__wordmark {
+  display: block;
+  width: auto;
+  height: 22px;
+  max-width: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* ---------- Logo de Pakova en las tarjetas: igual de nítido en todas ----------
+   A tamaño chico, los circuitos de la banana medían menos de medio píxel y se
+   veían distintos en cada tarjeta. Se agranda un poco el logo y se engrosan
+   esas líneas. */
+.pk-cursos .pk-grid .pk-course .pk-logo { width: 88px; height: 88px; }
+.pk-cursos .pk-logo svg { shape-rendering: geometricPrecision; }
+.pk-cursos .pk-logo .pk-logo__semilla { stroke: #000000; stroke-width: 6px; }
+.pk-cursos .pk-logo .pk-logo__semilla[fill="#000000"] { stroke-width: 2.5px; }
+
+/* Sin "will-change" el navegador vuelve a dibujar el vector en cada tarjeta,
+   en vez de estirar una copia ya dibujada (que se veía borrosa) */
+.pk-cursos .pk-grid .pk-course { will-change: auto; }
+
+/* ---------- Aire debajo de los botones de las tarjetas ---------- */
+.pk-cursos .pk-grid .pk-course { padding-bottom: 34px; }
+.pk-cursos .pk-grid .pk-course .pk-actions { align-items: center; }
+@media (max-width: 800px) {
+  html body .pk-cursos .pk-grid .pk-course { padding-bottom: 28px; }
+}
+
+/* ---------- Abanico (computadora con mouse): alto según el contenido ----------
+   El abanico tenía un alto fijo (440 px por tarjeta) y los botones quedaban
+   pegados o cortados. Ahora las tarjetas se apilan en una misma celda y
+   todas toman el alto de la que más contenido tiene. */
+@media (min-width: 1360px) and (hover: hover) and (pointer: fine) {
+  .pk-cursos .pk-grid { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; }
+  .pk-cursos .pk-grid .pk-course {
+    position: relative;
+    grid-area: 1 / 1;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    justify-self: center;
+    align-self: stretch;
+    margin: 48px 0 18px;
+  }
+  .pk-cursos .pk-grid .pk-course.pk-activa { z-index: 5; }
+}
+
+/* En pantallas bajas (notebooks) se compacta para que la tarjeta entera,
+   con sus botones, entre en la pantalla */
+@media (min-width: 1360px) and (max-height: 760px) and (hover: hover) and (pointer: fine) {
+  .pk-cursos .pk-grid .pk-course { margin-top: 36px; padding: 16px 20px 24px; }
+  .pk-cursos .pk-grid .pk-course .pk-course__top { margin-bottom: 8px; }
+  .pk-cursos .pk-grid .pk-course .pk-icon { width: 40px; height: 40px; }
+  .pk-cursos .pk-grid .pk-course .pk-course__title { margin-bottom: 6px; font-size: 19px; line-height: 1.2; }
+  .pk-cursos .pk-grid .pk-course .pk-course__text { margin-bottom: 6px; font-size: 14px; line-height: 1.45; }
+  .pk-cursos .pk-grid .pk-course .pk-logo { width: 62px; height: 62px; }
+  .pk-cursos .pk-grid .pk-course .pk-requisito { margin-bottom: 6px; padding-block: 8px; }
+  .pk-cursos .pk-grid .pk-course .pk-cert { margin-block: 0 6px; }
+  .pk-cursos .pk-grid .pk-course .pk-ruta { margin-bottom: 4px; }
+  .pk-cursos .pk-grid .pk-course .pk-ruta__titulo { margin-bottom: 2px; }
+  .pk-cursos .pk-grid .pk-course .pk-dots { margin-top: 6px; padding-top: 8px; }
+  .pk-cursos .pk-grid .pk-course .pk-actions { margin-top: 8px; padding-top: 0; }
+  .pk-cursos .pk-grid .pk-course .pk-btn { min-height: 40px; padding-block: 8px; }
+}
+
+/* ---------- Logo más cerca del texto ----------
+   Antes se apoyaba contra la línea del pie y todo el espacio libre quedaba
+   arriba. Ahora queda en el medio de ese espacio, apenas hacia arriba. */
+.pk-cursos .pk-grid .pk-course .pk-logo {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.pk-cursos .pk-grid .pk-course:not([data-curso="habilidades-blandas"]) .pk-logo { translate: 0 -10px; }
+/* En Habilidades Blandas, un respiro entre el aviso de requisito y el logo */
+.pk-cursos .pk-grid .pk-course[data-curso="habilidades-blandas"] .pk-requisito { margin-bottom: 10px; }
+.pk-cursos .pk-grid .pk-course[data-curso="habilidades-blandas"] .pk-logo + .pk-dots { margin-top: 6px; }
+
+/* ---------- Logo de las tarjetas un poco más grande ---------- */
+.pk-cursos .pk-grid .pk-course .pk-logo { width: 106px; height: 106px; }
+@media (min-width: 1360px) and (max-height: 760px) and (hover: hover) and (pointer: fine) {
+  .pk-cursos .pk-grid .pk-course .pk-logo { width: 82px; height: 82px; }
+}
+@media (max-width: 800px) {
+  html body .pk-cursos .pk-grid .pk-course .pk-logo { width: 82px; height: 82px; }
+}

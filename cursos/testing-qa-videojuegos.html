@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Testing QA de Videojuegos | Pakova</title>
+    <meta
+      name="description"
+      content="Curso gratuito de Testing QA de Videojuegos: aprendé a encontrar fallas, evaluar la jugabilidad y reportar errores como un equipo profesional."
+    />
+    <meta property="og:title" content="Testing QA de Videojuegos | Pakova" />
+    <meta property="og:description" content="Curso gratuito de Testing QA de Videojuegos: aprendé a encontrar fallas, evaluar la jugabilidad y reportar errores como un equipo profesional." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Pakova" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Testing QA de Videojuegos | Pakova" />
+    <meta name="twitter:description" content="Curso gratuito de Testing QA de Videojuegos: aprendé a encontrar fallas, evaluar la jugabilidad y reportar errores como un equipo profesional." />
+
+    <link rel="icon" type="image/png" href="../img/cursos/pakova-logo.png" />
+    <link rel="stylesheet" href="../css/cursos/testing-qa-videojuegos.css?v=bugs2" />
+    <link rel="stylesheet" href="../css/componentes/logo.css?v=1" />
+    <link rel="stylesheet" href="../css/general/tipografia.css?v=1" />
+    <link rel="stylesheet" href="../css/componentes/whatsapp.css?v=1" />
+  </head>
+
+  <body>
+    <!-- BARRA DE PROGRESO DE LECTURA -->
+    <div class="progreso" aria-hidden="true"></div>
+
+    <!-- ENCABEZADO -->
+    <header class="site-header">
+      <div class="contenedor site-header__interior">
+        <a
+          class="logo"
+          href="../index.html#cursos"
+          aria-label="Pakova · Volver a cursos"
+        >
+          <img
+            data-logo-pakova class="logo__imagen"
+            src="../img/cursos/pakova-logo.png"
+            alt="Pakova"
+            width="58"
+            height="58"
+          />
+        </a>
+        <a class="volver" href="../index.html#cursos">← Volver a cursos</a>
+      </div>
+    </header>
+
+    <!-- ÍNDICE DE SECCIONES (escritorio) -->
+    <nav class="indice" aria-label="Secciones del curso">
+      <a class="indice__enlace" href="#al-terminar">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Al terminar</span>
+      </a>
+      <a class="indice__enlace" href="#camino">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Roadmap</span>
+      </a>
+      <a class="indice__enlace" href="#programa">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Programa</span>
+      </a>
+      <a class="indice__enlace" href="#para-quien">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Para quién es</span>
+      </a>
+      <a class="indice__enlace" href="#preguntas">
+        <span class="indice__punto" aria-hidden="true"></span>
+        <span class="indice__texto">Preguntas</span>
+      </a>
+    </nav>
+
+    <main>
+      <!-- PORTADA -->
+      <section class="hero">
+        <div class="contenedor hero__grid">
+          <div>
+            <h1 class="titulo">
+              <span class="titulo__linea"
+                ><span class="titulo__palabra"
+                  >Testing QA de</span
+                ></span
+              >
+              <span class="titulo__linea"
+                ><span class="titulo__palabra titulo__acento"
+                  >Videojuegos</span
+                ></span
+              >
+            </h1>
+
+            <p class="hero__descripcion">
+              Probá videojuegos como lo hace un equipo profesional: buscá
+              fallas, evaluá la jugabilidad y ayudá a que el juego funcione bien
+              antes de salir. <strong>Jugás, pero con método.</strong> Requisito obligatorio: haber hecho
+              <a href="testing-qa-manual.html">Testing QA Manual</a>.
+            </p>
+
+            <div class="datos">
+              <div class="dato">
+                <span class="dato__texto">
+                  <strong><span data-contar="20">20</span></strong>
+                  <small>clases</small>
+                </span>
+              </div>
+              <div class="dato">
+                <span class="dato__texto">
+                  <strong><span data-contar="40">40</span><em>h</em></strong>
+                  <small>reloj</small>
+                </span>
+              </div>
+              <div class="dato">
+                <span class="dato__texto">
+                  <strong><span data-contar="10">10</span></strong>
+                  <small>semanas</small>
+                </span>
+              </div>
+            </div>
+
+            <div class="botones">
+              <a
+                class="boton boton--amarillo"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdSuc9FfoIIKlbeyVtUBWlkIMxNmt1zm6WQbGG8YWelDUOEwA/viewform"
+                target="_blank"
+                rel="noopener"
+              >
+                Preinscripción
+              </a>
+              <a class="boton boton--borde" href="#programa">
+                Ver el programa
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__arte">
+            <img
+              src="../img/cursos/testing-qa-videojuegos-hero.svg?v=21"
+              alt="Un control de videojuegos con una lupa, una lista de errores y un reloj de rendimiento"
+              width="810"
+              height="810"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ANTES DE EMPEZAR -->
+      <section class="seccion seccion--ficha" id="ficha">
+        <div class="contenedor">
+          <div class="ficha__cabeza revelar">
+            <p class="etiqueta">Antes de empezar</p>
+            <h3 aria-level="2">Lo que tenés que saber del curso</h3>
+          </div>
+
+          <dl class="filas">
+            <div>
+              <dt>Ingreso</dt>
+              <dd>
+                Manejo básico de computadora y experiencia usando videojuegos. Se incluyen fundamentos QA.
+                <span>Es obligatorio haber hecho <a href="testing-qa-manual.html">Testing QA Manual</a>.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Objetivo</dt>
+              <dd>Diseñar y ejecutar pruebas de mecánicas, progresión y experiencia de juego, con reportes reproducibles.</dd>
+            </div>
+            <div>
+              <dt>Herramientas</dt>
+              <dd>
+                <ul class="herramientas">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18 13.5h.01"/></svg>
+                    Juego o demo autorizado
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>
+                    Planilla o gestor de pruebas
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>
+                    Capturador de pantalla
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>
+                    Controles disponibles
+                  </li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- AL TERMINAR -->
+      <section class="seccion" id="al-terminar">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Al terminar</p>
+            <h2>Qué vas a poder hacer</h2>
+          </div>
+
+          <ul class="checklist revelar">
+              <li>Probar un videojuego de forma ordenada.</li>
+              <li>Detectar y clasificar distintos tipos de errores.</li>
+              <li>Escribir reportes que el equipo de desarrollo pueda usar.</li>
+              <li>Dar opiniones fundamentadas sobre jugabilidad y experiencia.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="seccion" id="camino">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Roadmap</p>
+            <h2>Tu camino de aprendizaje</h2>
+            <p class="subtitulo">
+              Estás en <strong>Testing QA de Videojuegos</strong>, un camino que sale de Testing QA Manual.
+            </p>
+          </div>
+
+          <div class="red">
+            <img class="red__logo" data-logo-pakova data-nodo="logo" src="../img/cursos/pakova-logo.png" alt="" width="60" height="60" />
+            <a class="tabla" data-nodo="alfa" href="alfabetizacion-digital.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l6 3-3 1-1 2.500z"/></svg><strong>Alfabetización Digital</strong>
+            </a>
+            <a class="tabla" data-nodo="prog" href="programacion-web-inicial.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4.500l-4 15"/></svg><strong>Programación Web Inicial</strong>
+            </a>
+            <a class="tabla" data-nodo="manual" href="testing-qa-manual.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.500 10.500l2.200 2.200 4-4.400"/></svg><strong>Testing QA Manual</strong>
+            </a>
+            <a class="tabla tabla--llave" data-nodo="auto" href="testing-qa-automation.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.500M9.500 17h5M2 13v3M22 13v3"/><circle cx="12" cy="3.500" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg><strong>Testing QA Automation con IA</strong>
+            </a>
+            <a class="tabla" data-nodo="blandas" href="habilidades-blandas.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.500" r="3.500"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5a3 3 0 0 1 0 6M18 14.500c2 .800 3 2.800 3 5.500"/></svg><strong>Habilidades Blandas</strong>
+            </a>
+            <div class="tabla tabla--llave" data-nodo="ingeniero">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><strong>QA Engineer</strong>
+            </div>
+            <div class="tabla tabla--actual" data-nodo="juego" aria-current="page">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5l-.5 4.500a2.300 2.300 0 0 1-4 1.200L15.500 15h-7l-2 2.700a2.300 2.300 0 0 1-4-1.200L2 12a5 5 0 0 1 5-5zM7 9.500v3M5.500 11h3M16 10h.01M18 12h.01"/></svg><strong>Testing QA de Videojuegos</strong><span class="tabla__aqui">Estás acá</span>
+            </div>
+            <a class="tabla" data-nodo="ingles" href="english-for-qa.html">
+              <svg class="tabla__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M10 7.500H7v6h3M7 10.500h2.500M13.500 13.500v-6l3.500 6v-6"/></svg><strong>English for QA</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAMA -->
+      <section class="seccion" id="programa">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Programa</p>
+            <h2>Cómo se organiza el curso</h2>
+            <p class="subtitulo">
+              5 módulos, de los conceptos base a un proyecto final.
+            </p>
+          </div>
+
+          <nav class="temario__nav" aria-label="Ir a un módulo del programa">
+            <a href="#modulo-1"><span>01</span> Fundamentos</a>
+            <a href="#modulo-2"><span>02</span> Diseño de pruebas</a>
+            <a href="#modulo-3"><span>03</span> Controles y audiovisual</a>
+            <a href="#modulo-4"><span>04</span> Compatibilidad y calidad</a>
+            <a href="#modulo-5"><span>05</span> Proyecto y comunicación</a>
+          </nav>
+
+          <ol class="temario revelar">
+            <li id="modulo-1">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">01</span>
+                  </div>
+                  <h3>Fundamentos y proceso de desarrollo</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 1</span>
+                    <p><strong>QA de videojuegos y rol del tester.</strong> Diferenciar jugar de probar con un objetivo.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 2</span>
+                    <p><strong>Géneros, plataformas y ciclo de desarrollo.</strong> Reconocer riesgos por tipo de juego.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 3</span>
+                    <p><strong>Builds, ambientes y documentación.</strong> Registrar versión, equipo y configuración.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 4</span>
+                    <p><strong>Defectos y evidencias.</strong> Redactar un reporte con pasos y video.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-2">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">02</span>
+                  </div>
+                  <h3>Diseño de pruebas de juego</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 5</span>
+                    <p><strong>Mecánicas y reglas.</strong> Convertir una mecánica en condiciones comprobables.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 6</span>
+                    <p><strong>Casos, listas y misiones exploratorias.</strong> Diseñar cobertura de una sección.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 7</span>
+                    <p><strong>Estados, progresión y niveles.</strong> Probar transiciones, objetivos y bloqueos.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 8</span>
+                    <p><strong>Guardado, carga e inventario.</strong> Verificar persistencia y recuperación de partidas.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-3">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">03</span>
+                  </div>
+                  <h3>Controles y experiencia audiovisual</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 9</span>
+                    <p><strong>Teclado, mouse y controles.</strong> Revisar acciones, reasignación y desconexión.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 10</span>
+                    <p><strong>Colisiones, físicas y cámara.</strong> Reproducir problemas de movimiento.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 11</span>
+                    <p><strong>Gráficos, animaciones y sonido.</strong> Registrar artefactos y desincronización.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 12</span>
+                    <p><strong>Interfaz, accesibilidad y localización.</strong> Revisar textos, foco, subtítulos y opciones disponibles.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-4">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">04</span>
+                  </div>
+                  <h3>Compatibilidad y calidad técnica</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 13</span>
+                    <p><strong>Resoluciones y configuraciones.</strong> Construir una matriz con el equipo disponible.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 14</span>
+                    <p><strong>Rendimiento básico.</strong> Registrar FPS y tiempos de carga bajo condiciones definidas.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 15</span>
+                    <p><strong>Red y multijugador si la demo lo permite.</strong> Simular desconexión y observar recuperación.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 16</span>
+                    <p><strong>Smoke, regresión y retest.</strong> Validar una nueva build y revisar cobertura.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li id="modulo-5">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad">
+                    <span class="modulo__prefijo">Módulo:</span>
+                    <span class="modulo__num" aria-hidden="true">05</span>
+                  </div>
+                  <h3>Proyecto y comunicación</h3>
+                  <span class="modulo__meta">8 h reloj</span>
+                </div>
+                <ul class="clases">
+                  <li>
+                    <span class="clases__n">Clase 17</span>
+                    <p><strong>Alcance y riesgos de la demo.</strong> Definir campaña y criterios de cierre.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 18</span>
+                    <p><strong>Ejecución de campaña.</strong> Distribuir sesiones y recopilar evidencias.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 19</span>
+                    <p><strong>Triage y verificación.</strong> Revisar duplicados, reproducibilidad y gravedad.</p>
+                  </li>
+                  <li>
+                    <span class="clases__n">Clase 20</span>
+                    <p><strong>Presentación del informe.</strong> Defender hallazgos y proponer pruebas siguientes.</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="temario__final" id="entrega-final">
+              <span class="temario__punto" aria-hidden="true"></span>
+              <div class="modulo">
+                <div class="modulo__cabeza">
+                  <div class="modulo__identidad modulo__identidad--final">
+                    <span class="modulo__prefijo">Meta:</span>
+                    <span class="modulo__num" aria-hidden="true">✓</span>
+                  </div>
+                  <h3>Entrega final</h3>
+                  <span class="modulo__meta">Proyecto integrador</span>
+                </div>
+                <p class="modulo__texto">Plan y campaña de pruebas de una demo con matriz de cobertura, bugs y video de reproducción.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="temario__nota">Cada clase dura 120 minutos. La actividad indicada forma parte de ese tiempo.</p>
+        </div>
+      </section>
+
+      <!-- PARA QUIÉN ES / REQUISITOS -->
+      <section class="seccion" id="para-quien">
+        <div class="contenedor animar">
+          <div class="bloque">
+            <p class="etiqueta">Para quién es</p>
+            <h2>Si te gustan los juegos y querés ver cómo se hacen por dentro</h2>
+            <ul class="lista-puntos revelar">
+              <li>Personas a las que les gustan los videojuegos y quieren conocer la
+industria por dentro.</li>
+              <li>Quienes ya hicieron Testing QA Manual y quieren especializarse.</li>
+              <li>Personas observadoras y pacientes, con ganas de probar lo mismo muchas
+veces.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES -->
+      <section class="seccion" id="preguntas">
+        <div class="contenedor">
+          <div class="seccion__cabeza animar">
+            <p class="etiqueta">Preguntas frecuentes</p>
+            <h2>Lo que suelen preguntarnos</h2>
+          </div>
+
+          <div class="faq animar">
+            <details>
+              <summary>¿Tengo que ser gamer?</summary>
+              <p>
+                No hace falta ser un experto, pero sí tener experiencia usando
+                videojuegos.
+              </p>
+            </details>
+            <details>
+              <summary>¿Es obligatorio haber hecho Testing QA Manual?</summary>
+              <p>
+                Sí. Es obligatorio, porque este curso parte de las bases del
+                testing. Si todavía no lo hiciste, empezá por <a href="testing-qa-manual.html">Testing QA Manual</a>
+                y después seguí con este curso, como muestra el roadmap.
+              </p>
+            </details>
+            <details>
+              <summary>¿Necesito consola o una computadora potente?</summary>
+              <p>
+                Consultanos: te contamos con qué equipos se trabaja en cada
+                convocatoria y cómo se organizan las prácticas.
+              </p>
+            </details>
+            <details>
+              <summary>¿Hay edad mínima para cursar?</summary>
+              <p>
+                Sí. Este curso está dirigido a personas mayores de 18 años.
+              </p>
+            </details>
+
+            <details>
+              <summary>¿El curso es gratuito?</summary>
+              <p>
+                Sí. Es gratuito, con acompañamiento y práctica desde la primera
+                clase.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- LLAMADO FINAL -->
+      <section class="cta-final">
+        <div class="contenedor cta-final__interior animar">
+          <div>
+            <h2>¿Te gustaría probar juegos como trabajo?</h2>
+            <p>
+              Escribinos y te contamos cuándo abre la próxima convocatoria, cómo
+              es la modalidad y qué necesitás para empezar.
+            </p>
+          </div>
+
+          <div class="cta-final__acciones">
+            <a
+              class="boton boton--amarillo"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdSuc9FfoIIKlbeyVtUBWlkIMxNmt1zm6WQbGG8YWelDUOEwA/viewform"
+              target="_blank"
+              rel="noopener"
+            >
+              Preinscripción
+            </a>
+            <a class="boton boton--borde" href="../index.html#cursos">
+              Ver otros cursos
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PIE -->
+    <footer class="site-footer">
+      <div class="contenedor site-footer__interior">
+        <span>Pakova Testing · Aprendé, practicá y creá.</span>
+        <a href="../index.html#cursos">Volver a cursos ↑</a>
+      </div>
+    </footer>
+
+    <script src="../js/componentes/logo-dibujo.js?v=1" defer></script>
+    <script src="../js/componentes/logo.js?v=1" defer></script>
+    <script src="../js/cursos/curso.js?v=1" defer></script>
+    <script src="../js/cursos/roadmap.js?v=36" defer></script>
+    <a class="pk-wa-float" href="https://wa.me/5493416206812?text=Hola%20Pakova%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20Testing%20QA%20de%20Videojuegos" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Pakova por WhatsApp" title="Escribinos por WhatsApp">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </svg>
+    </a>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E1E1E"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(240 160) scale(220 170)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD600" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFD600" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#FFFFFF" fill-opacity=".09"/>
+    </pattern>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg)"/>
+  <rect width="480" height="300" fill="url(#dots)"/>
+  <rect width="480" height="300" fill="url(#glow)"/>
+
+  <!-- Vapor -->
+  <g stroke="#FFD600" stroke-width="5" stroke-linecap="round" opacity=".45">
+    <path d="M198 120c-11-15 11-21 0-36s11-21 0-32"/>
+    <path d="M240 120c-11-15 11-21 0-36s11-21 0-32"/>
+    <path d="M282 120c-11-15 11-21 0-36s11-21 0-32"/>
+  </g>
+
+  <!-- Taza -->
+  <path d="M166 146h148l-13 76c-2 12-12 20-24 20h-74c-12 0-22-8-24-20l-13-76Z"
+        fill="#121212" stroke="#FFD600" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M316 162h14c16 0 29 12 29 27s-13 27-29 27h-9"
+        stroke="#FFD600" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Hoja de Spring -->
+  <path d="M210 204c0-27 21-45 58-45-2 31-23 51-58 45Z"
+        fill="#FFD600" fill-opacity=".16" stroke="#FFD600" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M218 208c11-19 25-29 44-38"
+        stroke="#FFD600" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Plato -->
+  <rect x="128" y="252" width="224" height="11" rx="5.5" fill="#FFD600" opacity=".85"/>
+  <rect x="152" y="270" width="176" height="6" rx="3" fill="#FFFFFF" opacity=".18"/>
+</svg>

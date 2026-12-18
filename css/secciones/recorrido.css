@@ -1,0 +1,397 @@
+/* RECORRIDO — carrusel de imágenes de Pakova por los barrios.
+   Cada parada es una diapositiva: la foto ocupa todo y el texto va encima.
+   Sin JS sigue funcionando: se desliza con el dedo o la rueda (scroll-snap). */
+#recorrido {
+  --rc-surface: #121212;
+  --rc-border: rgba(255, 255, 255, 0.1);
+  --rc-track: rgba(255, 255, 255, 0.28);
+  --rc-text: #ffffff;
+  --rc-text-2: rgba(255, 255, 255, 0.82);
+  --rc-accent: #ffd600;
+  --rc-on-accent: #121212;
+  --rc-alto: clamp(380px, 52vw, 580px);
+  --rc-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 1px solid var(--rc-border);
+}
+
+#recorrido > * {
+  max-width: 1080px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Encabezado */
+#recorrido .rc-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end !important;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+#recorrido .rc-heading h2 {
+  margin: 0;
+  color: var(--rc-text);
+}
+#recorrido .rc-heading h2 span {
+  color: var(--rc-accent);
+}
+#recorrido .eyebrow {
+  color: var(--rc-accent);
+}
+#recorrido .rc-intro {
+  justify-self: end;
+  max-width: 480px;
+  display: grid;
+  gap: 14px;
+}
+#recorrido .rc-intro > p {
+  margin: 0;
+  color: var(--rc-text-2) !important;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Carrusel */
+#recorrido .rc-carrusel {
+  position: relative;
+}
+#recorrido .rc-line {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border-radius: 20px;
+  border: 1px solid var(--rc-border);
+  background: var(--rc-surface);
+}
+#recorrido .rc-line::-webkit-scrollbar {
+  display: none;
+}
+
+/* Diapositiva */
+#recorrido .rc-stop {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+#recorrido .rc-card {
+  position: relative;
+  height: var(--rc-alto);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--rc-surface);
+}
+#recorrido .rc-foto {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: -2;
+  background: #000000;
+}
+#recorrido .rc-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+  transform: scale(1.06);
+  transition: transform 6s var(--rc-ease);
+}
+#recorrido .rc-stop.is-actual .rc-foto img {
+  transform: scale(1);
+}
+/* Degradado para que el texto se lea sobre la foto */
+#recorrido .rc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.6) 34%,
+    rgba(0, 0, 0, 0) 66%
+  );
+}
+
+/* Texto encima de la foto */
+#recorrido .rc-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 92px 40px 40px;
+  max-width: 720px;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--rc-ease) 0.15s, transform 0.5s var(--rc-ease) 0.15s;
+}
+#recorrido .rc-stop.is-actual .rc-body,
+#recorrido .rc-carrusel:not(.is-listo) .rc-body {
+  opacity: 1;
+  transform: none;
+}
+#recorrido .rc-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+#recorrido .rc-logo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+#recorrido .rc-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#recorrido .rc-logo--contain img {
+  object-fit: contain;
+  padding: 6px;
+}
+#recorrido .rc-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rc-accent) !important;
+}
+#recorrido .rc-num {
+  color: var(--rc-text-2) !important;
+}
+#recorrido .rc-name {
+  margin: 2px 0 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+  color: var(--rc-text);
+}
+#recorrido .rc-barrio {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--rc-text) !important;
+}
+#recorrido .rc-texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rc-text-2) !important;
+}
+
+/* Diapositivas sin foto (Villa Banana, NAN): fondo con brillo y el logo grande */
+#recorrido .rc-card--solo {
+  background:
+    radial-gradient(circle at 78% 30%, rgba(255, 214, 0, 0.28), transparent 55%),
+    radial-gradient(circle at 10% 100%, rgba(255, 214, 0, 0.1), transparent 50%),
+    var(--rc-surface);
+}
+#recorrido .rc-card--solo::after {
+  display: none;
+}
+#recorrido .rc-card--solo .rc-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+#recorrido .rc-card--solo .rc-logo {
+  width: 112px;
+  height: 112px;
+}
+#recorrido .rc-card--solo .rc-logo--contain img {
+  padding: 12px;
+}
+
+/* Final: la oficina */
+#recorrido .rc-final .rc-name {
+  font-size: clamp(26px, 3.4vw, 38px);
+}
+
+/* Flechas */
+#recorrido .rc-flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--rc-accent);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--rc-accent);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s var(--rc-ease), color 0.2s var(--rc-ease),
+    opacity 0.2s var(--rc-ease), transform 0.2s var(--rc-ease);
+}
+#recorrido .rc-flecha--prev {
+  left: 18px;
+}
+#recorrido .rc-flecha--next {
+  right: 18px;
+}
+#recorrido .rc-flecha svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#recorrido .rc-flecha:hover,
+#recorrido .rc-flecha:focus-visible {
+  background: var(--rc-accent);
+  color: var(--rc-on-accent);
+}
+#recorrido .rc-flecha:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+#recorrido .rc-carrusel:not(.is-listo) .rc-flecha {
+  display: none;
+}
+
+/* Puntitos y contador */
+#recorrido .rc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+#recorrido .rc-puntos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#recorrido .rc-punto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rc-track);
+  cursor: pointer;
+  transition: width 0.3s var(--rc-ease), background 0.3s var(--rc-ease);
+}
+#recorrido .rc-punto:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+#recorrido .rc-punto[aria-current="true"] {
+  width: 34px;
+  background: var(--rc-accent);
+}
+#recorrido .rc-cuenta {
+  color: var(--rc-text-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+#recorrido .rc-cuenta b {
+  color: var(--rc-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #recorrido .rc-foto img,
+  #recorrido .rc-body,
+  #recorrido .rc-punto,
+  #recorrido .rc-flecha {
+    transition: none;
+  }
+  #recorrido .rc-foto img {
+    transform: none;
+  }
+}
+
+/* Celular */
+@media (max-width: 800px) {
+  #recorrido {
+    --rc-alto: min(132vw, 560px);
+  }
+  #recorrido .rc-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  #recorrido .rc-intro {
+    justify-self: start;
+  }
+  #recorrido .rc-intro > p {
+    font-size: 16px;
+  }
+  #recorrido .rc-line {
+    border-radius: 16px;
+  }
+  #recorrido .rc-body {
+    padding: 0 20px 24px;
+  }
+  #recorrido .rc-card::after {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.94) 0%,
+      rgba(0, 0, 0, 0.7) 42%,
+      rgba(0, 0, 0, 0) 75%
+    );
+  }
+  #recorrido .rc-card--solo .rc-logo {
+    width: 88px;
+    height: 88px;
+  }
+  #recorrido .rc-flecha {
+    top: 22px;
+    margin-top: 0;
+    width: 42px;
+    height: 42px;
+  }
+  #recorrido .rc-flecha--prev {
+    left: auto;
+    right: 70px;
+  }
+  #recorrido .rc-flecha--next {
+    right: 16px;
+  }
+  #recorrido .rc-flecha:disabled {
+    opacity: 0.35;
+  }
+  #recorrido .rc-punto {
+    width: 8px;
+    height: 8px;
+  }
+  #recorrido .rc-punto[aria-current="true"] {
+    width: 26px;
+  }
+}
+
+/* Logo de Pakova (Villa Banana y oficina) */
+#recorrido .rc-logo--pakova {
+  background: #000000;
+}
+#recorrido .rc-logo--pakova img {
+  padding: 3px;
+}
+#recorrido .rc-card--solo .rc-logo--pakova img {
+  padding: 8px;
+}
+
+/* Ajuste al integrarlo en la web: la regla general "figure" centraba la foto y la achicaba */
+#recorrido .rc-foto { align-self: stretch; }

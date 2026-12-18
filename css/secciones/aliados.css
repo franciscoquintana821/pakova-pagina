@@ -1,0 +1,146 @@
+/* ==========================================================================
+   ALIADOS · arriba del pie
+   Se deslizan en bucle. Cada aliada se ve una sola vez.
+   ========================================================================== */
+
+.pk-aliados {
+  position: relative;
+  padding: clamp(44px, 7vh, 72px) 5%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #000000, #121212 50%, #000000);
+  text-align: center;
+}
+
+/* Línea de luz fina arriba */
+.pk-aliados::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 10%;
+  left: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #FFD600, transparent);
+}
+
+
+body .pk-aliados h2 { margin: 0 0 32px; color: #FFFFFF; font-size: clamp(26px, 2.7vw, 36px); line-height: 1.15; }
+
+/* La pista: bordes que se desvanecen para que la tarjeta entre y salga suave */
+.pk-aliados__pista {
+  display: flex;
+  overflow: hidden;
+  padding: 8px 0 22px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.pk-aliados__fila {
+  display: flex;
+  flex: none;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+  animation: aliados-cruza var(--duracion, 14s) linear var(--inicio, 0s) infinite;
+}
+
+.pk-aliados__pista:hover .pk-aliados__fila { animation-play-state: paused; }
+
+/* Pocas aliadas: cruzan de punta a punta, sin repetirse */
+@keyframes aliados-cruza { from { transform: translateX(var(--desde, 100vw)); } to { transform: translateX(-100%); } }
+
+/* Cuando ya llenan el ancho: cinta continua */
+.pk-aliados__pista--continua .pk-aliados__fila { padding-right: 22px; animation-name: aliados-continua; }
+@keyframes aliados-continua { to { transform: translateX(-100%); } }
+
+.pk-aliados__tarjeta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 340px;
+  height: 118px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 55%), #0b0b0b;
+  box-shadow: 0 24px 60px -24px var(--aliado-brillo, rgba(255, 214, 0, 0.3));
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Filo del color de la marca */
+.pk-aliados__tarjeta::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--aliado-filo, linear-gradient(90deg, transparent, var(--aliado-color, #FFD600), transparent));
+}
+
+/* Destello que cruza la tarjeta al llegar */
+.pk-aliados__tarjeta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.pk-aliados__tarjeta:hover { transform: translateY(-4px); border-color: var(--aliado-color, #FFD600); box-shadow: 0 28px 60px -18px var(--aliado-brillo, rgba(255, 214, 0, 0.3)); }
+body .pk-aliados__tarjeta img { display: block; width: auto; max-width: 72%; height: 34px; object-fit: contain; }
+
+.pk-aliados__tarjeta::after { animation: aliado-destello 4.5s ease-in-out infinite; }
+@keyframes aliado-destello { 0%, 55% { transform: translateX(-140%) skewX(-18deg); } 90%, 100% { transform: translateX(420%) skewX(-18deg); } }
+
+@media (max-width: 800px) {
+  .pk-aliados { padding: 36px 0; }
+  .pk-aliados__tarjeta { width: 250px; height: 96px; }
+  body .pk-aliados__tarjeta img { height: 27px; }
+}
+
+/* Con "reducir movimiento": quietas y centradas */
+@media (prefers-reduced-motion: reduce) {
+  .pk-aliados__pista { justify-content: center; -webkit-mask-image: none; mask-image: none; }
+  .pk-aliados__fila { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; padding-right: 0; animation: none; }
+  .pk-aliados__fila[aria-hidden="true"] { display: none; }
+  .pk-aliados__tarjeta::after { animation: none; }
+}
+
+/* ---------- Tamaño 20% menor ---------- */
+.pk-aliados { padding-block: clamp(35px, 5.6vh, 58px); }
+body .pk-aliados h2 { margin-bottom: 26px; font-size: clamp(21px, 2.16vw, 29px); }
+.pk-aliados__pista { padding: 6px 0 18px; }
+.pk-aliados__fila { gap: 18px; }
+.pk-aliados__tarjeta { width: 272px; height: 94px; border-radius: 11px; }
+body .pk-aliados__tarjeta img { height: 27px; }
+@media (max-width: 800px) {
+  .pk-aliados { padding-block: 29px; }
+  .pk-aliados__tarjeta { width: 200px; height: 77px; }
+  body .pk-aliados__tarjeta img { height: 22px; }
+}
+
+/* Tarjeta blanca: el logo conserva sus colores originales */
+.pk-aliados__tarjeta--clara { background: #fff; }
+.pk-aliados__tarjeta--clara::before { height: 4px; }
+.pk-aliados__tarjeta--clara::after { background: linear-gradient(90deg, transparent, rgba(91, 43, 214, 0.14), transparent); }
+body .pk-aliados__tarjeta--clara img { height: 36px; }
+@media (max-width: 800px) { body .pk-aliados__tarjeta--clara img { height: 29px; } }
+
+/* Más aire entre un logo y otro (la cinta continua usa la misma separación) */
+.pk-aliados__fila { gap: 56px; }
+.pk-aliados__pista--continua .pk-aliados__fila { padding-right: 56px; }
+@media (max-width: 800px) {
+  .pk-aliados__fila { gap: 28px; }
+  .pk-aliados__pista--continua .pk-aliados__fila { padding-right: 28px; }
+}
+
+/* Logos de dos renglones: necesitan más alto para leerse */
+body .pk-aliados__tarjeta--alta img { height: 52px; }
+@media (max-width: 800px) { body .pk-aliados__tarjeta--alta img { height: 42px; } }

@@ -1,0 +1,2235 @@
+/* ==========================================================================
+   ENGLISH FOR QA · Estilos de la página del curso
+   --------------------------------------------------------------------------
+   Misma base visual que las demás páginas de curso: Montserrat, Bebas Neue y Poppins, fondo
+   oscuro, amarillo Pakova, tarjetas, índice lateral y animaciones al hacer
+   scroll.
+   ========================================================================== */
+
+/* Tipografías oficiales de Pakova (Montserrat, Bebas Neue y Poppins) */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../../fonts/montserrat-900.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("../../fonts/bebas-neue-400.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../fonts/poppins-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../fonts/poppins-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../fonts/poppins-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../fonts/poppins-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fondo: #000000;
+  --texto: #FFFFFF;
+  --apagado: rgba(255, 255, 255, 0.72);
+  --amarillo: #FFD600;
+  --amarillo-linea: rgba(255, 214, 0, 0.5);
+  --linea: rgba(255, 255, 255, 0.14);
+  --superficie: #121212;
+  --ancho: 1150px;
+  --borde: clamp(20px, 5vw, 64px);
+  --display: "Montserrat", "Archivo Black", ui-sans-serif, system-ui, sans-serif;
+  --cond: "Bebas Neue", "Poppins", sans-serif;
+  --sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--amarillo);
+  color: var(--fondo);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding-inline: var(--borde);
+}
+
+/* ==========================================================================
+   ENCABEZADO
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linea);
+}
+
+.site-header__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo__imagen {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 0 16px rgba(255, 214, 0, 0.14));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.logo:hover .logo__imagen {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 22px rgba(255, 214, 0, 0.28));
+}
+
+.volver {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.volver:hover {
+  color: var(--amarillo);
+}
+
+/* ==========================================================================
+   PROGRESO DE LECTURA E ÍNDICE DE SECCIONES
+   ========================================================================== */
+
+.progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amarillo), #FFDF55);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.indice {
+  position: fixed;
+  top: 50%;
+  right: clamp(14px, 2vw, 30px);
+  z-index: 25;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  padding: 10px 0;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.indice.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.indice::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  right: 3px;
+  width: 1px;
+  background: linear-gradient(
+    transparent,
+    rgba(255, 255, 255, 0.14) 12%,
+    rgba(255, 255, 255, 0.14) 88%,
+    transparent
+  );
+}
+
+.indice__enlace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 3px 0;
+  text-decoration: none;
+}
+
+.indice__punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.indice__texto {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  color: var(--amarillo);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.indice__enlace:hover .indice__texto,
+.indice__enlace:focus-visible .indice__texto {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (min-width: 1360px) {
+  .indice__enlace.activo .indice__texto {
+    opacity: 0.85;
+    transform: translate(0, -50%);
+  }
+}
+
+.indice__enlace:hover .indice__punto {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.indice__enlace.activo .indice__punto {
+  background: var(--amarillo);
+  transform: scale(1.5);
+  box-shadow: 0 0 0 4px rgba(255, 214, 0, 0.16);
+}
+
+@media (min-width: 1200px) {
+  .indice {
+    display: flex;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ==========================================================================
+   PORTADA
+   ========================================================================== */
+
+.hero {
+  border-bottom: 1px solid var(--linea);
+  padding-block: clamp(44px, 6vw, 84px);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 70px);
+}
+
+h1 {
+  margin-bottom: 22px;
+  font-family: var(--display);
+  font-size: clamp(42px, 5.6vw, 70px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: #FFFFFF;
+  background: linear-gradient(
+    104deg,
+    #FFFFFF 0%,
+    #FFFFFF 58%,
+    var(--amarillo) 128%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.hero__descripcion {
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.65;
+}
+
+.hero__descripcion strong {
+  color: var(--amarillo);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.boton--amarillo {
+  background: var(--amarillo);
+  color: #121212;
+}
+
+.boton--amarillo:hover {
+  transform: translateY(-2px);
+}
+
+.boton--borde {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: var(--texto);
+}
+
+.boton--borde:hover {
+  border-color: var(--amarillo);
+  color: var(--amarillo);
+}
+
+.hero__arte {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__arte picture {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+}
+
+.hero__arte svg,
+.hero__arte img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.55));
+}
+
+/* ==========================================================================
+   SECCIONES
+   ========================================================================== */
+
+.seccion {
+  padding-block: clamp(44px, 6.4vw, 80px);
+  border-bottom: 1px solid var(--linea);
+}
+
+.seccion:last-of-type {
+  border-bottom: 0;
+}
+
+.seccion__cabeza {
+  max-width: 720px;
+  margin-bottom: clamp(24px, 3.4vw, 40px);
+}
+
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--amarillo);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.etiqueta::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--amarillo);
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.subtitulo {
+  max-width: 640px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 18.5px;
+  line-height: 1.65;
+}
+
+/* ---- Temario ---- */
+
+/* Acceso rápido a los módulos: el programa es largo y conviene poder
+   saltar directo al que interesa. */
+.temario__nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.temario__nav a {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: #121212;
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+/* Filete amarillo que aparece al enfocar, igual que en el módulo activo. */
+.temario__nav a::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--amarillo);
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.temario__nav a span {
+  color: var(--amarillo);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+
+.temario__nav a:hover,
+.temario__nav a:focus-visible {
+  border-color: var(--amarillo-linea);
+  background: #121212;
+  transform: translateY(-2px);
+}
+
+.temario__nav a:hover::before,
+.temario__nav a:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.temario__nav a:hover span,
+.temario__nav a:focus-visible span {
+  color: #FFDF55;
+}
+
+.temario {
+  position: relative;
+  list-style: none;
+  padding-left: 44px;
+}
+
+/* Línea vertical que une los módulos */
+.temario::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 18px;
+  left: 6px;
+  width: 2px;
+  background: linear-gradient(
+    var(--amarillo),
+    var(--amarillo-linea) 65%,
+    var(--linea)
+  );
+}
+
+.temario > li {
+  position: relative;
+  margin-bottom: 18px;
+  scroll-margin-top: 104px;
+}
+
+.temario > li:last-child {
+  margin-bottom: 0;
+}
+
+.temario__punto {
+  position: absolute;
+  top: 34px;
+  left: -45px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  box-shadow: 0 0 0 5px rgba(255, 214, 0, 0.12), 0 0 0 8px var(--fondo);
+}
+
+.modulo {
+  padding: 24px 28px 26px;
+  border: 1px solid var(--linea);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #121212 0%, var(--superficie) 70%);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .temario > li:hover .modulo {
+    border-color: var(--amarillo-linea);
+    transform: translateY(-2px);
+  }
+}
+
+/* Al llegar desde el acceso rápido, el módulo se marca con un filete
+   discreto en lugar de un borde amarillo fuerte que rompía la armonía. */
+.temario > li:target .modulo {
+  border-color: var(--amarillo-linea);
+  box-shadow: inset 3px 0 0 var(--amarillo);
+}
+
+.modulo__cabeza {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--linea);
+}
+
+/* "Módulo:" y el título usan el mismo tamaño y tipografía. El número lleva
+   el amarillo de acento, la etiqueta un gris claro y el título el blanco. */
+.modulo__identidad {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.modulo__prefijo,
+.modulo__num,
+.modulo__cabeza h3 {
+  font-family: var(--display);
+  font-size: clamp(20px, 1.9vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.modulo__prefijo {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.modulo__num {
+  color: var(--amarillo);
+  font-variant-numeric: tabular-nums;
+}
+
+.modulo__identidad--final .modulo__prefijo {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.modulo__identidad--final .modulo__num {
+  color: var(--amarillo);
+}
+
+.modulo__cabeza h3 {
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.modulo__meta {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 214, 0, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 214, 0, 0.06);
+  color: #FFDF55;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.clases {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.clases li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 14px 14px 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .clases li:hover {
+    border-color: var(--amarillo-linea);
+    background: rgba(255, 214, 0, 0.04);
+    transform: translateY(-1px);
+  }
+}
+
+.clases__n {
+  min-width: 62px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  background: #121212;
+  color: var(--amarillo);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.clases p,
+.modulo__texto {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.clases p strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.modulo__texto {
+  margin-top: 16px;
+}
+
+.temario__final .temario__punto {
+  top: 32px;
+  left: -47px;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--amarillo);
+  background: var(--fondo);
+}
+
+.temario__final .modulo {
+  border-color: var(--amarillo-linea);
+  background: radial-gradient(
+      420px 180px at 0 0,
+      rgba(255, 214, 0, 0.1),
+      transparent 75%
+    ),
+    var(--superficie);
+}
+
+.temario__final .modulo__cabeza {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.temario__final .modulo__texto {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.temario__nota {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 0 44px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--amarillo-linea);
+  border-radius: 0 10px 10px 0;
+  background: #121212;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: var(--sans);
+  font-size: 13.5px;
+}
+
+.temario__nota::before {
+  content: "i";
+  display: grid;
+  place-items: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--amarillo-linea);
+  border-radius: 50%;
+  color: var(--amarillo);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Animaciones del temario: los accesos entran al cargar y cada módulo
+   revela su cuadro y su título cuando aparece en pantalla. */
+@keyframes navAparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes selloModulo {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tituloModulo {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.temario__nav a {
+  animation: navAparecer 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.temario__nav a:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.temario__nav a:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.temario__nav a:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.temario__nav a:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.temario__nav a:nth-child(6) {
+  animation-delay: 0.25s;
+}
+
+.js-anim .temario.visible > li .modulo__identidad {
+  animation: selloModulo 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--retraso, 0ms) + 100ms);
+}
+
+.js-anim .temario.visible > li .modulo__cabeza h3 {
+  animation: tituloModulo 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--retraso, 0ms) + 180ms);
+}
+
+.seccion--ficha {
+  background: #121212;
+  padding-block: clamp(36px, 4.6vw, 60px);
+}
+
+.ficha__cabeza {
+  margin-bottom: 24px;
+}
+
+.ficha__cabeza h3 {
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Ingreso, Objetivo y Herramientas: filas separadas por líneas ---- */
+
+.filas {
+  border-top: 1px solid var(--linea);
+}
+
+.filas > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 6px 16px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.filas dt {
+  color: var(--amarillo);
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.filas dd {
+  max-width: 34em;
+  color: var(--texto);
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.filas dd span {
+  display: block;
+  color: var(--apagado);
+  font-size: 16px;
+}
+
+@media (max-width: 700px) {
+  .filas > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .temario__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clases {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .temario {
+    padding-left: 30px;
+  }
+
+  .temario__punto {
+    left: -31px;
+    top: 30px;
+  }
+
+  .temario__final .temario__punto {
+    left: -33px;
+    top: 28px;
+  }
+
+  .temario__nota {
+    margin-left: 30px;
+  }
+
+  .modulo {
+    padding: 20px 18px 22px;
+  }
+
+  .modulo__cabeza {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+
+  .modulo__identidad {
+    grid-column: 1 / -1;
+  }
+
+  .modulo__meta {
+    justify-self: start;
+    align-self: start;
+  }
+
+  .clases li {
+    gap: 10px;
+  }
+
+  .clases__n {
+    min-width: 56px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .temario__nav {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Para quién es / Requisitos ---- */
+
+
+.bloque h2 {
+  margin-bottom: 16px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.lista-puntos {
+  list-style: none;
+}
+
+.lista-puntos li {
+  position: relative;
+  padding-left: 24px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 17.5px;
+  line-height: 1.65;
+}
+
+.lista-puntos li + li {
+  margin-top: 12px;
+}
+
+.lista-puntos li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.12);
+}
+
+.lista-puntos strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* ---- Al terminar ---- */
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 48px;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 32px;
+  font-size: 17.5px;
+  line-height: 1.55;
+}
+
+.checklist li::before {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--amarillo);
+  font-weight: 700;
+}
+
+/* ---- Preguntas frecuentes ---- */
+
+.faq {
+  border-top: 1px solid var(--linea);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--linea);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  color: var(--texto);
+  font-size: 18px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--amarillo);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq p {
+  max-width: 780px;
+  padding: 0 0 24px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.faq p a {
+  color: var(--amarillo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq p a:hover {
+  color: #FFDF55;
+}
+
+/* ---- Llamado final ---- */
+
+.cta-final {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(52px, 7vw, 96px);
+  border-top: 1px solid var(--linea);
+}
+
+.cta-final::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    620px 320px at 18% 0%,
+    rgba(255, 214, 0, 0.13),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.cta-final__interior {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 30px;
+}
+
+.cta-final h2 {
+  margin-bottom: 10px;
+}
+
+.cta-final p {
+  max-width: 620px;
+  color: var(--apagado);
+}
+
+.cta-final__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   PIE
+   ========================================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--linea);
+  padding-block: 28px;
+}
+
+.site-footer__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+}
+
+.site-footer a {
+  color: var(--apagado);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--amarillo);
+}
+
+/* ==========================================================================
+   ANIMACIÓN DE LISTAS
+   --------------------------------------------------------------------------
+   El contenido se revela cuando entra en pantalla. Solo se activa si el
+   navegador tiene IntersectionObserver y la persona no pidió reducir el
+   movimiento; si no, todo queda visible desde el principio.
+   ========================================================================== */
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Los elementos están visibles por defecto. Cuando la lista entra en
+   pantalla se les aplica la animación, escalonada con --retraso. Si el
+   script no corre, no queda nada oculto. */
+.js-anim .revelar.visible > li {
+  animation: revelar 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: var(--retraso, 0ms);
+}
+
+/* ==========================================================================
+   ANIMACIÓN DE SECCIONES
+   --------------------------------------------------------------------------
+   Cada bloque entra desde abajo cuando aparece en pantalla. La línea de la
+   etiqueta también se dibuja, para marcar el comienzo de la sección.
+   ========================================================================== */
+
+@keyframes subirSeccion {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dibujarLinea {
+  from {
+    width: 0;
+  }
+  to {
+    width: 28px;
+  }
+}
+
+.js-anim .animar.visible {
+  animation: subirSeccion 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.js-anim .animar.visible .etiqueta::before {
+  animation: dibujarLinea 0.6s 0.18s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__arte {
+    order: 2;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-final__interior {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header__interior {
+    min-height: 64px;
+  }
+
+  .logo__imagen {
+    width: 46px;
+    height: 46px;
+  }
+
+  .volver {
+    font-size: 12px;
+  }
+
+  .botones .boton,
+  .cta-final__acciones .boton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .boton {
+    transition: none;
+  }
+
+  .js-anim .revelar.visible > li {
+    animation: none;
+  }
+
+  .js-anim .animar.visible,
+  .js-anim .animar.visible .etiqueta::before {
+    animation: none;
+  }
+
+  .indice,
+  .indice__punto,
+  .indice__texto {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   MÓDULOS DEL PROGRAMA · Versión llamativa
+   Mismos colores del sitio (amarillo Pakova sobre fondo oscuro), con número
+   destacado, línea de acento, resplandor y animaciones de entrada.
+   ========================================================================== */
+
+/* ---- Accesos rápidos 01–06 ---- */
+
+.temario__nav a {
+  overflow: hidden;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #121212, #121212);
+}
+
+.temario__nav a span {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--amarillo-linea);
+  border-radius: 10px;
+  background: rgba(255, 214, 0, 0.1);
+  font-size: 14px;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+
+/* Brillo que cruza el acceso al pasar el cursor */
+.temario__nav a::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 214, 0, 0.14),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.temario__nav a:hover::after,
+.temario__nav a:focus-visible::after {
+  inset-inline-start: 130%;
+  transition: inset-inline-start 0.7s ease;
+}
+
+.temario__nav a:hover,
+.temario__nav a:focus-visible {
+  border-color: var(--amarillo);
+  box-shadow: 0 10px 26px -14px rgba(255, 214, 0, 0.55);
+}
+
+.temario__nav a:hover span,
+.temario__nav a:focus-visible span {
+  background: var(--amarillo);
+  color: #121212;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+/* ---- Tarjetas de módulo ---- */
+
+.temario {
+  counter-reset: mod;
+}
+
+.temario > li:not(.temario__final) {
+  counter-increment: mod;
+}
+
+.modulo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      520px 220px at 100% 0,
+      rgba(255, 214, 0, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #121212 0%, var(--superficie) 75%);
+}
+
+/* Línea de acento superior: se dibuja al aparecer el módulo */
+.modulo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--amarillo),
+    var(--amarillo-linea) 55%,
+    transparent
+  );
+  transform-origin: left;
+  z-index: 1;
+}
+
+/* Número gigante de fondo */
+.modulo::after {
+  content: counter(mod, decimal-leading-zero);
+  position: absolute;
+  right: 18px;
+  bottom: -52px;
+  z-index: -1;
+  color: rgba(255, 214, 0, 0.04);
+  font-family: var(--display);
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  transition: color 0.3s, transform 0.4s ease;
+}
+
+.temario__final .modulo::after {
+  content: "✓";
+  bottom: -34px;
+}
+
+@media (hover: hover) {
+  .temario > li:hover .modulo {
+    box-shadow: 0 18px 40px -22px rgba(255, 214, 0, 0.45);
+  }
+
+  .temario > li:hover .modulo::after {
+    color: rgba(255, 214, 0, 0.07);
+    transform: translateY(-6px);
+  }
+}
+
+/* Número del módulo como sello amarillo */
+.modulo__num {
+  padding: 1px 12px 2px;
+  border-radius: 10px;
+  background: var(--amarillo);
+  color: #121212;
+  box-shadow: 0 6px 16px -8px rgba(255, 214, 0, 0.7);
+}
+
+.modulo__identidad--final .modulo__num {
+  color: #121212;
+}
+
+.modulo__meta {
+  border-color: var(--amarillo-linea);
+  background: rgba(255, 214, 0, 0.1);
+  color: #FFDF55;
+}
+
+/* Clases: barra amarilla lateral al pasar el cursor */
+.clases li {
+  position: relative;
+  overflow: hidden;
+}
+
+.clases li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--amarillo);
+  transform: scaleY(0);
+  transition: transform 0.25s ease;
+}
+
+.clases li:hover::before {
+  transform: scaleY(1);
+}
+
+.clases__n {
+  border-color: var(--amarillo-linea);
+  background: rgba(255, 214, 0, 0.1);
+}
+
+/* Punto de la línea de tiempo con pulso suave */
+.temario__punto {
+  animation: pulsoPunto 2.8s ease-in-out infinite;
+}
+
+@keyframes pulsoPunto {
+  0%, 100% {
+    box-shadow: 0 0 0 5px rgba(255, 214, 0, 0.12), 0 0 0 8px var(--fondo);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(255, 214, 0, 0.2), 0 0 0 12px var(--fondo);
+  }
+}
+
+/* ---- Animaciones de entrada ---- */
+
+@keyframes trazoModulo {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes entraClase {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entraNumero {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js-anim .temario.visible > li .modulo::before {
+  animation: trazoModulo 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--retraso, 0ms) + 150ms);
+}
+
+.js-anim .temario.visible > li .modulo::after {
+  animation: entraNumero 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--retraso, 0ms) + 250ms);
+}
+
+.js-anim .temario.visible > li .clases li {
+  animation: entraClase 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--retraso, 0ms) + 300ms);
+}
+
+.js-anim .temario.visible > li .clases li:nth-child(2) {
+  animation-delay: calc(var(--retraso, 0ms) + 380ms);
+}
+.js-anim .temario.visible > li .clases li:nth-child(3) {
+  animation-delay: calc(var(--retraso, 0ms) + 460ms);
+}
+.js-anim .temario.visible > li .clases li:nth-child(4) {
+  animation-delay: calc(var(--retraso, 0ms) + 540ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temario__punto,
+  .js-anim .temario.visible > li .modulo::before,
+  .js-anim .temario.visible > li .modulo::after,
+  .js-anim .temario.visible > li .clases li {
+    animation: none;
+  }
+
+  .temario__nav a::after {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   DATOS DEL HERO (24 clases · 48 h · 12 semanas · 12 h práctica)
+   Franja compacta entre dos líneas finas: número y texto en el mismo renglón.
+   La práctica se distingue solo por el amarillo.
+   ========================================================================== */
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  max-width: 540px;
+  margin-top: 24px;
+  padding-block: 11px;
+  border-block: 1px solid var(--linea);
+}
+
+.dato__texto {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.dato strong {
+  color: var(--texto);
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dato strong em {
+  margin-left: 1px;
+  color: var(--amarillo);
+  font-size: 14px;
+  font-style: normal;
+}
+
+.dato small {
+  color: var(--apagado);
+  font-size: 13px;
+}
+
+.dato--practica strong,
+.dato--practica small {
+  color: var(--amarillo);
+}
+
+@media (max-width: 620px) {
+  .datos {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: start;
+    column-gap: 36px;
+  }
+}
+
+/* ---- Herramientas con su icono, en los colores del sitio ---- */
+
+.herramientas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+  list-style: none;
+}
+
+.herramientas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.35;
+}
+
+.herramientas svg {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  color: var(--amarillo);
+}
+
+@media (max-width: 860px) {
+  .herramientas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .herramientas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filas dd a {
+  color: var(--amarillo);
+  text-underline-offset: 3px;
+}
+
+/* Cuatro herramientas: dos columnas */
+@media (min-width: 421px) {
+  .herramientas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   TÍTULO DEL HERO · Moderno e interactivo
+   Cada línea entra desde una máscara, "QA Manual" lleva un degradé amarillo
+   en movimiento y las palabras reaccionan al cursor con un foco de luz.
+   ========================================================================== */
+
+h1.titulo {
+  background: none;
+  -webkit-text-fill-color: initial;
+  color: #FFFFFF;
+}
+
+.titulo__linea {
+  display: block;
+  overflow: hidden;
+  /* Espacio para que no se corten las letras con cola (g, p, y) */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.titulo__palabra {
+  display: inline-block;
+  background:
+    radial-gradient(
+      0.9em circle at var(--mx, -200px) var(--my, -200px),
+      var(--amarillo),
+      transparent 75%
+    ),
+    linear-gradient(#FFFFFF, #FFFFFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tituloEntra 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.titulo__linea:nth-child(2) .titulo__palabra {
+  animation-delay: 0.14s;
+}
+
+/* "QA Manual": degradé amarillo que fluye + subrayado que se dibuja */
+.titulo__acento {
+  position: relative;
+  background:
+    radial-gradient(
+      0.9em circle at var(--mx, -200px) var(--my, -200px),
+      #FFDF55,
+      transparent 75%
+    ),
+    linear-gradient(
+      100deg,
+      var(--amarillo) 0%,
+      #FFDF55 25%,
+      var(--amarillo) 50%,
+      #FFD600 75%,
+      var(--amarillo) 100%
+    );
+  background-size: 100% 100%, 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    tituloEntra 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.14s both,
+    tituloFluye 6s linear 1s infinite;
+}
+
+@keyframes tituloEntra {
+  from {
+    transform: translateY(105%) rotate(2deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes tituloFluye {
+  from { background-position: 0 0, 0% 0; }
+  to { background-position: 0 0, -250% 0; }
+}
+
+/* Trazo amarillo bajo el título */
+.titulo::after {
+  content: "";
+  display: block;
+  width: clamp(70px, 9vw, 120px);
+  height: 4px;
+  margin-top: 22px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--amarillo), transparent);
+  transform-origin: left;
+  animation: tituloTrazo 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s both;
+  transition: width 0.4s ease;
+}
+
+.titulo:hover::after {
+  width: clamp(140px, 18vw, 240px);
+}
+
+@keyframes tituloTrazo {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titulo__palabra,
+  .titulo__acento,
+  .titulo::after {
+    animation: none;
+  }
+}
+
+
+/* ---- Ajustes para celulares y tablets ---- */
+
+/* Zona táctil cómoda para "Volver a cursos" */
+.volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Etiqueta de clase legible en pantallas chicas */
+.clases__n {
+  font-size: 12px;
+}
+
+@media (max-width: 360px) {
+  h1.titulo {
+    font-size: 36px;
+  }
+
+  .modulo {
+    padding-inline: 14px;
+  }
+
+  .modulo__prefijo,
+  .modulo__num,
+  .modulo__cabeza h3 {
+    font-size: 18px;
+  }
+
+  .clases p {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---- Roadmap: recorrido de cursos con las patitas del logo ---- */
+
+#camino {
+  padding-block: 30px;
+  scroll-margin-top: 76px;
+}
+
+#camino .seccion__cabeza {
+  max-width: 860px;
+  margin-bottom: 18px;
+}
+
+#camino .etiqueta {
+  margin-bottom: 8px;
+}
+
+#camino h2 {
+  margin-bottom: 6px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+#camino .subtitulo {
+  max-width: none;
+  font-size: 16px;
+}
+
+.red {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "logo logo"
+    "alfa alfa"
+    "prog manual"
+    "meta juego"
+    "meta ingles";
+  column-gap: 30px;
+  row-gap: 36px;
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: 22px;
+  /* Cuadrícula de puntos, como un diagrama de base de datos */
+  background: radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
+    #121212;
+}
+
+.red [data-nodo="logo"] { grid-area: logo; }
+.red [data-nodo="alfa"] { grid-area: alfa; justify-self: center; width: 70%; }
+.red [data-nodo="prog"] { grid-area: prog; }
+.red [data-nodo="manual"] { grid-area: manual; }
+.red [data-nodo="auto"] { grid-area: meta; align-self: start; margin-top: 8px; }
+.red [data-nodo="juego"] { grid-area: juego; margin-left: 12px; }
+.red [data-nodo="ingles"] { grid-area: ingles; margin-left: 12px; margin-top: -24px; }
+
+.red__logo {
+  display: block;
+  width: 46px;
+  height: 46px;
+  justify-self: center;
+  margin-bottom: -8px;
+  filter: drop-shadow(0 0 18px rgba(255, 214, 0, 0.35));
+}
+
+.tabla {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 62px;
+  padding: 10px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--texto);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+a.tabla:hover {
+  transform: translateY(-3px);
+  border-color: var(--texto);
+}
+
+.tabla strong {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tabla__icono {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  color: var(--amarillo);
+}
+
+.tabla--llave {
+  border-color: var(--amarillo-linea);
+}
+
+.tabla--actual {
+  border-color: var(--amarillo);
+  background: var(--amarillo);
+  color: #121212;
+  box-shadow: 0 0 0 4px rgba(255, 214, 0, 0.18);
+}
+
+.tabla--actual .tabla__icono {
+  color: #121212;
+}
+
+.tabla__aqui {
+  position: absolute;
+  top: -10px;
+  right: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--amarillo);
+  border-radius: 999px;
+  background: #121212;
+  color: var(--amarillo);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Patas: línea gruesa y nodos redondos con hueco */
+.red__lineas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.red__lineas path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.pata {
+  stroke: var(--texto);
+}
+
+.pata.es-amarilla {
+  stroke: var(--amarillo);
+}
+
+.destello {
+  stroke: var(--amarillo);
+  stroke-dasharray: 6 34;
+  animation: destellar 1.4s linear infinite;
+}
+
+.destello.es-amarilla {
+  stroke: #FFFFFF;
+}
+
+.nodo {
+  fill: #121212;
+  stroke: var(--texto);
+  stroke-width: 4;
+}
+
+.nodo.es-amarilla {
+  stroke: var(--amarillo);
+}
+
+@keyframes destellar {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+/* ---- Conexión paso a paso ---- */
+
+.red--espera .tabla {
+  opacity: 0.18;
+}
+
+.red--espera .red__lineas {
+  visibility: hidden;
+}
+
+.red--conectando .pata {
+  stroke-dasharray: 1 1;
+  animation: dibujarPata 0.7s var(--paso) ease-out backwards;
+}
+
+.red--conectando .nodo {
+  animation: aparecer 0.25s var(--paso) ease-out backwards;
+}
+
+.red--conectando .destello {
+  animation: aparecer 0.3s var(--paso) backwards,
+    destellar 1.4s linear infinite;
+}
+
+.red--conectando .tabla {
+  animation: encender 0.6s ease-out backwards;
+}
+
+.red--conectando [data-nodo="alfa"] { animation-delay: 0.7s; }
+.red--conectando [data-nodo="prog"],
+.red--conectando [data-nodo="manual"] { animation-delay: 1.6s; }
+.red--conectando [data-nodo="auto"] { animation-delay: 3.3s; }
+.red--conectando [data-nodo="juego"],
+.red--conectando [data-nodo="ingles"] { animation-delay: 4.3s; }
+
+@keyframes dibujarPata {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+
+@keyframes encender {
+  0% { opacity: 0.18; box-shadow: 0 0 0 0 rgba(255, 214, 0, 0); }
+  55% { opacity: 1; box-shadow: 0 0 0 7px rgba(255, 214, 0, 0.45); }
+}
+
+/* Computadora: de izquierda a derecha */
+@media (min-width: 900px) {
+  .red {
+    grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      ".    .    prog   ."
+      "logo alfa .      meta"
+      ".    .    manual juego"
+      ".    .    .      ingles";
+    align-items: center;
+    column-gap: clamp(36px, 5vw, 66px);
+    row-gap: 14px;
+    padding: 18px;
+  }
+
+  .red [data-nodo="alfa"] { width: 100%; }
+  .red [data-nodo="auto"] { align-self: center; margin: 0; }
+  .red [data-nodo="juego"],
+  .red [data-nodo="ingles"] { margin: 0; }
+
+  .red__logo {
+    width: 60px;
+    height: 60px;
+    margin: 0;
+  }
+
+  .tabla {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 9px;
+    text-align: left;
+  }
+
+  .tabla strong {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  #camino {
+    padding-block: 18px;
+  }
+
+  #camino .etiqueta {
+    display: none;
+  }
+
+  #camino .seccion__cabeza {
+    margin-bottom: 10px;
+  }
+
+  #camino h2 {
+    margin-bottom: 4px;
+    font-size: 22px;
+  }
+
+  #camino .subtitulo {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .red {
+    row-gap: 32px;
+    padding: 10px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destello {
+    display: none;
+  }
+}
+
+
+/* ---- T2 (Bebas Neue): antetítulos y cifras ---- */
+.etiqueta,
+.dato strong,
+.modulo__num,
+.temario__nav a span {
+  font-family: var(--cond);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.etiqueta {
+  font-size: 1.05rem;
+}
+
+.dato strong {
+  font-size: 1.7rem;
+}
+
+/* Cifras de las listas numeradas, también en T2 */
+.temario__num::before,
+.puntos li::before {
+  font-family: var(--cond);
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+/* Roadmap: a este tamaño Montserrat Black se empasta; va en T3 */
+.red .tabla strong {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* ---- Roadmap: Habilidades Blandas y QA Engineer, después de Automation ---- */
+.red {
+  grid-template-areas:
+    "logo logo"
+    "alfa alfa"
+    "prog manual"
+    "meta juego"
+    "blandas ingles"
+    "ingeniero .";
+}
+
+.red [data-nodo="blandas"] { grid-area: blandas; align-self: end; }
+.red [data-nodo="ingeniero"] { grid-area: ingeniero; }
+
+.red--conectando [data-nodo="blandas"] { animation-delay: 4.3s; }
+.red--conectando [data-nodo="ingeniero"] { animation-delay: 5.2s; }
+
+@media (min-width: 900px) {
+  .red {
+    grid-template-columns: 56px repeat(5, minmax(0, 1fr));
+    grid-template-areas:
+      ".    .    prog   .      .       ."
+      "logo alfa .      meta   blandas ingeniero"
+      ".    .    manual juego  .       ."
+      ".    .    .      ingles .       .";
+    column-gap: clamp(22px, 2.4vw, 32px);
+  }
+
+  .red [data-nodo="blandas"] { align-self: center; }
+
+  .red__logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .red .tabla {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .red .tabla strong {
+    font-size: 12.5px;
+  }
+}
+
+/* ==========================================================================
+   CORRECCIONES DE ERRORES (diciembre 2026)
+   ========================================================================== */
+
+/* Hover sin temblor: antes el botón y los nodos del roadmap subían al pasar el mouse;
+   con el cursor en el borde de abajo se alejaban, se perdía el hover y volvían a
+   bajar, una y otra vez. Ahora el borde de abajo no sube. */
+.boton--amarillo:hover,
+.boton--borde:hover,
+a.tabla:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+/* En pantallas chicas, la ilustración del encabezado no debe ensanchar la columna
+   (en Automation el título y el texto se salían de la pantalla) */
+@media (max-width: 980px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__arte {
+    min-width: 0;
+  }
+}
+
+/* Zona táctil cómoda en el enlace del pie */
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

@@ -1,0 +1,310 @@
+/* NUESTRO EQUIPO · css/secciones/equipo.css
+   Bloque desplegable (details/summary) con la grilla de personas.
+   HTML: <details class="pk-equipo" id="equipo"> en index.html (sección Quiénes somos).
+   Para sumar o quitar a alguien se copia un <li class="pk-equipo__persona"> en ese HTML
+   (instrucciones en el comentario que está encima del bloque).
+   Los links a #equipo abren el desplegable: lo hace js/general/principal.js.
+   */
+
+/* ---------------------------------------------------------------------------
+   3b. NUESTRO EQUIPO — desplegable dentro de Quiénes somos (details/summary)
+   ------------------------------------------------------------------------ */
+.pk-equipo {
+  max-width: 1280px;
+  margin: 40px auto 0;
+  border: 1px solid rgba(255, 214, 0, 0.35);
+  border-radius: 24px;
+  background: #121212;
+  overflow: hidden;
+  scroll-margin-top: 110px;
+}
+.pk-equipo__resumen {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 28px;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s;
+}
+.pk-equipo__resumen::-webkit-details-marker {
+  display: none;
+}
+.pk-equipo__resumen:hover {
+  background: rgba(255, 214, 0, 0.06);
+}
+.pk-equipo__resumen:focus-visible {
+  outline: 2px solid #ffd600;
+  outline-offset: -4px;
+  border-radius: 24px;
+}
+/* Caritas superpuestas: adelanto de quiénes están */
+.pk-equipo__caras {
+  display: flex;
+  flex: none;
+}
+.pk-equipo__caras img,
+.pk-equipo__caras span {
+  width: 44px;
+  height: 44px;
+  margin-left: -12px;
+  border-radius: 50%;
+  border: 3px solid #121212;
+  object-fit: cover;
+  object-position: top;
+}
+.pk-equipo__caras img:first-child {
+  margin-left: 0;
+}
+.pk-equipo__caras span {
+  display: grid;
+  place-items: center;
+  background: #ffd600;
+  color: #000000 !important;
+  font-family: var(--pk-font-destacada) !important;
+  font-size: 18px !important;
+}
+.pk-equipo__textos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pk-equipo__eyebrow {
+  font-family: var(--pk-font-destacada) !important;
+  font-size: 18px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd600 !important;
+}
+.pk-equipo__titulo {
+  font-family: var(--pk-font-titulos) !important;
+  font-weight: 600 !important;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.25;
+  color: #ffffff;
+}
+.pk-equipo__accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ffd600;
+  color: #000000 !important;
+  font-family: var(--pk-font-texto) !important;
+  font-weight: 600 !important;
+  font-size: 15px;
+}
+.pk-equipo__accion svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s;
+}
+.pk-equipo[open] .pk-equipo__accion svg {
+  transform: rotate(180deg);
+}
+.pk-equipo__ocultar,
+.pk-equipo[open] .pk-equipo__ver {
+  display: none;
+}
+.pk-equipo[open] .pk-equipo__ocultar {
+  display: inline;
+}
+
+/* Grilla de personas */
+.pk-equipo__contenido {
+  padding: 8px 28px 30px;
+}
+.pk-equipo[open] .pk-equipo__contenido {
+  animation: pk-equipo-abrir 0.35s ease both;
+}
+@keyframes pk-equipo-abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.pk-equipo__grilla {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* 14 personas: 7 por fila en pantallas grandes (2 filas, como la foto del equipo),
+     4 en pantallas medianas y 3 en celular */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (min-width: 1200px) {
+  .pk-equipo__grilla {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+/* Tarjeta: foto a sangre, degradado y nombre encima */
+.pk-equipo__persona {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid rgba(255, 214, 0, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.pk-equipo[open] .pk-equipo__persona {
+  animation: pk-equipo-persona 0.5s ease both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes pk-equipo-persona {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+/* Al pasar el mouse hay UN solo efecto de movimiento: el zoom de la foto (más abajo).
+   La tarjeta NO se mueve: si subiera, el borde de abajo se alejaría del cursor, se
+   perdería el hover y el zoom se repetiría una y otra vez (bug visual). */
+.pk-equipo__persona:hover {
+  border-color: #ffd600;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 214, 0, 0.35), 0 10px 40px rgba(255, 214, 0, 0.16);
+}
+.pk-equipo__foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #121212 0%, #000000 75%);
+}
+.pk-equipo__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: saturate(1.05) contrast(1.04);
+  transition: transform 0.6s ease;
+}
+.pk-equipo__persona:hover .pk-equipo__foto img {
+  transform: scale(1.06);
+}
+/* Degradado para que el nombre se lea sobre la foto */
+.pk-equipo__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 72%, rgba(0, 0, 0, 0.92) 100%);
+  pointer-events: none;
+}
+/* Sin foto todavía: la inicial en grande sobre un fondo con textura de puntos */
+.pk-equipo__inicial {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding-bottom: 18%;
+  background-image: radial-gradient(rgba(255, 214, 0, 0.16) 1px, transparent 1.2px);
+  background-size: 12px 12px;
+  font-family: var(--pk-font-destacada) !important;
+  font-size: 84px !important;
+  line-height: 1;
+  color: #ffd600 !important;
+  text-shadow: 0 0 30px rgba(255, 214, 0, 0.35);
+}
+.pk-equipo__nombre {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  text-align: left;
+  font-family: var(--pk-font-titulos) !important;
+  font-weight: 600 !important;
+  font-size: 17px;
+  line-height: 1.15;
+  color: #ffffff !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+/* Rayita amarilla sobre el nombre: se alarga al pasar el mouse */
+.pk-equipo__nombre::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: #ffd600;
+  transition: width 0.35s ease;
+}
+.pk-equipo__persona:hover .pk-equipo__nombre::before {
+  width: 40px;
+}
+@media (max-width: 700px) {
+  .pk-equipo__resumen {
+    flex-wrap: wrap;
+    padding: 18px;
+    gap: 14px;
+  }
+  .pk-equipo__accion {
+    margin-left: 0;
+  }
+  .pk-equipo__contenido {
+    padding: 4px 18px 22px;
+  }
+  .pk-equipo__grilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pk-equipo__persona {
+    border-radius: 14px;
+  }
+  .pk-equipo__nombre {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .pk-equipo__nombre::before {
+    width: 16px;
+  }
+  .pk-equipo__inicial {
+    font-size: 60px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-equipo[open] .pk-equipo__contenido {
+    animation: none;
+  }
+  .pk-equipo[open] .pk-equipo__persona {
+    animation: none;
+  }
+  .pk-equipo__persona,
+  .pk-equipo__foto img,
+  .pk-equipo__nombre::before,
+  .pk-equipo__accion svg,
+  .pk-equipo__resumen {
+    transition: none;
+  }
+  .pk-equipo__persona:hover .pk-equipo__foto img {
+    transform: none;
+  }
+}
+
+/* Tipografías finales del bloque (en la web vienen de tipografia.css) */
+.pk-equipo .pk-equipo__textos .pk-equipo__titulo {
+  font-family: "Montserrat", "Archivo Black", sans-serif !important;
+  font-weight: 900 !important;
+}
+.pk-equipo .pk-equipo__textos .pk-equipo__eyebrow,
+.pk-equipo .pk-equipo__caras span {
+  font-family: "Bebas Neue", sans-serif !important;
+  font-weight: 400 !important;
+}
+.pk-equipo .pk-equipo__persona .pk-equipo__nombre {
+  font-family: "Poppins", Arial, sans-serif !important;
+  font-weight: 600 !important;
+}

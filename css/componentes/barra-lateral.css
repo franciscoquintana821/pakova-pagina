@@ -1,0 +1,422 @@
+/* ==========================================================================
+   BARRA LATERAL · diseño y animaciones en línea con la sección Cursos
+   Paleta: #000000, #121212, #FFD600, #FFDF55, #FFFFFF
+   ========================================================================== */
+
+body .tech-sidebar {
+  background:
+    radial-gradient(260px 220px at 0 0, rgba(255, 214, 0, 0.14), transparent 70%),
+    linear-gradient(180deg, #121212 0%, #000000 45%) !important;
+  border-right: 1px solid rgba(255, 214, 0, 0.18);
+  padding: 22px 14px 18px;
+}
+
+body .tech-mark { margin: 0 auto; width: 104px; transition: transform 0.35s ease, filter 0.35s ease; }
+body .tech-mark:hover { transform: translateY(-3px) scale(1.04); filter: drop-shadow(0 8px 18px rgba(255, 214, 0, 0.35)); }
+
+body .tech-line { margin: 18px 6px 16px; background: linear-gradient(90deg, transparent, #FFD600, transparent); background-size: 200% 100%; animation: barra-linea 4s ease-in-out infinite alternate; }
+
+body .tech-sidebar nav { gap: 6px !important; }
+
+body .tech-sidebar nav > a,
+body .tech-grupo__boton {
+  position: relative;
+  overflow: hidden;
+  gap: 11px;
+  padding: 8px 10px 8px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px;
+  font-size: 15px !important;
+  transition: color 0.25s, background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+body .barra-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 214, 0, 0.1);
+  color: #FFD600;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+body .tech-sidebar .barra-icono svg { width: 18px; height: 18px; margin: 0; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transform: none; }
+
+body .tech-sidebar nav > a:hover,
+body .tech-sidebar nav > a:focus-visible,
+body .tech-grupo__boton:hover,
+body .tech-grupo__boton:focus-visible {
+  color: #FFFFFF !important;
+  background: #121212 !important;
+  border-color: rgba(255, 214, 0, 0.45) !important;
+  transform: translateX(4px);
+}
+
+body .tech-sidebar nav > a:hover .barra-icono,
+body .tech-grupo__boton:hover .barra-icono { transform: rotate(-8deg) scale(1.08); }
+
+/* Sección actual: amarilla, como la tarjeta destacada de Cursos */
+body .tech-sidebar nav > a.is-active,
+body .tech-grupo__boton.is-active {
+  color: #000000 !important;
+  background: #FFD600 !important;
+  border-color: #FFD600 !important;
+  box-shadow: 0 10px 24px rgba(255, 214, 0, 0.25);
+}
+
+body .tech-sidebar nav .is-active .barra-icono { background: #000000; color: #FFD600; }
+
+/* Destello que cruza el ítem al activarse (el mismo de las tarjetas) */
+body .tech-sidebar nav > a::after,
+body .tech-grupo__boton::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  pointer-events: none;
+}
+
+body .tech-sidebar nav > a.is-active::after,
+body .tech-grupo__boton.is-active::after { animation: barra-destello 1.5s ease-in-out 0.15s 1; }
+
+/* Submenús */
+body .tech-sub { margin: 6px 0 4px 24px; padding-left: 10px; }
+body .tech-sidebar .tech-sub a { font-size: 13.5px; transition: color 0.2s, background 0.2s, transform 0.2s; }
+body .tech-sidebar .tech-sub a:hover { transform: translateX(4px); }
+body .tech-grupo.is-open .tech-sub a { animation: barra-entrar 0.35s ease backwards; }
+body .tech-sub a:nth-child(2) { animation-delay: 0.04s !important; }
+body .tech-sub a:nth-child(3) { animation-delay: 0.08s !important; }
+body .tech-sub a:nth-child(4) { animation-delay: 0.12s !important; }
+body .tech-sub a:nth-child(5) { animation-delay: 0.16s !important; }
+body .tech-sub a:nth-child(6) { animation-delay: 0.2s !important; }
+body .tech-sub a:nth-child(7) { animation-delay: 0.24s !important; }
+body .tech-sub a:nth-child(8) { animation-delay: 0.28s !important; }
+
+/* Entrada escalonada al cargar la página */
+body .tech-sidebar nav > * { animation: barra-entrar 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+body .tech-sidebar nav > :nth-child(1) { animation-delay: 0.08s; }
+body .tech-sidebar nav > :nth-child(2) { animation-delay: 0.15s; }
+body .tech-sidebar nav > :nth-child(3) { animation-delay: 0.22s; }
+body .tech-sidebar nav > :nth-child(4) { animation-delay: 0.29s; }
+body .tech-sidebar nav > :nth-child(5) { animation-delay: 0.36s; }
+body .tech-sidebar nav > :nth-child(6) { animation-delay: 0.43s; }
+body .tech-sidebar nav > :nth-child(7) { animation-delay: 0.5s; }
+
+/* Punto que late */
+
+/* Barra de progreso de lectura, como en las pestañas de curso */
+.barra-progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #FFD600, #FFDF55);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@keyframes barra-entrar { from { opacity: 0; translate: -18px 0; } }
+@keyframes barra-destello { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(360%) skewX(-20deg); } }
+@keyframes barra-linea { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+@media (max-width: 800px) {
+  body .tech-sidebar { padding: 10px 12px; }
+  body .tech-mark { margin: 0; width: 44px; }
+  body .tech-sidebar nav > a,
+  body .tech-grupo__boton { flex: none; gap: 7px; font-size: 14px !important; padding: 6px 10px !important; }
+  body .barra-icono { width: 26px; height: 26px; border-radius: 8px; }
+  body .tech-sub { margin: 0; padding: 12px 16px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .tech-sidebar *,
+  body .tech-sidebar *::after { animation: none !important; transition: none !important; }
+}
+
+/* En computadora no hay barra fija arriba: cada sección queda al comienzo
+   de la pantalla al llegar desde el menú */
+@media (min-width: 801px) {
+  html { scroll-padding-top: 0 !important; }
+  body main section[id],
+  body main #accenture,
+  body main #mision,
+  body main #equipo,
+  body footer#contacto { scroll-margin-top: 12px !important; }
+}
+
+/* ==========================================================================
+   SIN DESPLAZAMIENTO PROPIO
+   En computadora todo entra en el alto de la pantalla y los submenús salen
+   al costado. En celular el menú se abre con un botón y se ve completo.
+   ========================================================================== */
+
+.barra-boton { display: none; }
+
+@media (min-width: 801px) {
+  body .tech-sidebar { overflow: visible !important; justify-content: flex-start; }
+  body .tech-mark { width: clamp(52px, 13vh, 104px); }
+  body .tech-line { margin: clamp(8px, 2vh, 18px) 6px; }
+  body .tech-sidebar nav { gap: clamp(2px, 0.8vh, 6px) !important; }
+  body .tech-sidebar nav > a,
+  body .tech-grupo__boton { padding-block: clamp(3px, 1vh, 8px) !important; }
+  body .barra-icono { width: clamp(26px, 4.4vh, 32px); height: clamp(26px, 4.4vh, 32px); }
+
+
+  /* Submenú desplegado debajo de su botón: no tapa el contenido */
+  body .tech-sidebar .tech-sub {
+    position: static;
+    display: grid;
+    gap: 1px;
+    margin: 2px 0 4px 23px;
+    padding: 4px 0 4px 8px;
+    border: 0;
+    border-left: 2px solid rgba(255, 214, 0, 0.35);
+    background: transparent;
+    box-shadow: none;
+  }
+  body .tech-sidebar .tech-sub[hidden] { display: none; }
+
+  body .tech-sidebar .tech-sub a {
+    position: relative;
+    padding: clamp(2px, 0.65vh, 7px) 6px clamp(2px, 0.65vh, 7px) 16px;
+    font-size: clamp(12px, 1.75vh, 13.5px);
+    line-height: 1.3;
+  }
+
+  /* Viñeta amarilla, como en los temas de las pestañas de curso */
+  body .tech-sidebar .tech-sub a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  body .tech-sidebar .tech-sub a:hover::before,
+  body .tech-sidebar .tech-sub a.elegido::before { opacity: 1; transform: scale(1.5); }
+
+  body .tech-sidebar .tech-sub a.elegido {
+    color: #FFD600 !important;
+    background: rgba(255, 214, 0, 0.1);
+  }
+  body .tech-sidebar .tech-sub a.tech-sub__accenture.elegido {
+    color: #c77dff !important;
+    background: rgba(199, 125, 255, 0.12);
+  }
+
+}
+
+
+@media (max-width: 800px) {
+  html, body { overflow-x: clip !important; }
+  body .tech-sidebar {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 70 !important;
+    overflow: visible !important;
+    padding: 10px 14px;
+  }
+  header .menu { display: none !important; }
+  body .barra-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid #FFD600;
+    border-radius: 999px;
+    background: transparent;
+    color: #FFD600;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  body .barra-boton[aria-expanded="true"] { background: #FFD600; color: #000000; }
+  body .tech-sidebar nav {
+    display: none !important;
+    flex-direction: column;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 80px);
+    margin: 10px 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 3px !important;
+  }
+  body .tech-sidebar.abierta nav { display: flex !important; }
+  body .tech-sidebar nav > a,
+  body .tech-grupo__boton { width: 100%; flex: none; gap: 11px; padding: 5px 10px 5px 6px !important; font-size: 15px !important; }
+  body .barra-icono { width: 28px; height: 28px; }
+  body .tech-sidebar nav > a:hover,
+  body .tech-grupo__boton:hover { transform: none; }
+  body .tech-sidebar .tech-sub {
+    position: static;
+    display: grid;
+    gap: 2px;
+    margin: 2px 0 6px 22px;
+    padding: 0 0 0 10px;
+    border: 0;
+    border-left: 1px solid rgba(255, 214, 0, 0.35);
+    background: transparent;
+    box-shadow: none;
+  }
+  body .tech-sidebar .tech-sub[hidden] { display: none; }
+  body .tech-sidebar .tech-sub a { border: 0; border-radius: 8px; padding: 6px 8px; white-space: normal; }
+  html { scroll-padding-top: var(--barra-alto, 66px) !important; }
+  body main section[id],
+  body main #accenture,
+  body main #mision,
+  body main #equipo,
+  body footer#contacto { scroll-margin-top: 8px !important; }
+}
+
+
+/* La cabecera ya no necesita dejar lugar para la barra anterior */
+@media (max-width: 800px) {
+  body .tech-sidebar ~ header { top: 0 !important; }
+}
+
+/* Menú abierto en celular: fondo sólido y opciones en dos columnas, para
+   que entre en la pantalla sin tener que deslizar */
+@media (max-width: 800px) {
+  body .tech-sidebar { height: auto !important; max-height: 100dvh !important; bottom: auto !important; }
+  body .tech-sidebar.abierta { background: #000000 !important; box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6); }
+  body .tech-sidebar.abierta nav { background: #000000 !important; padding-bottom: 6px !important; }
+  body .tech-sidebar .tech-sub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .tech-sidebar .tech-sub a { font-size: 13px; line-height: 1.25; }
+  body .tech-sidebar nav > a,
+  body .tech-grupo__boton { min-height: 38px; }
+}
+
+/* El menú va dentro de la barra, pegado debajo del botón (los estilos
+   generales de "nav" lo dejaban suelto sobre la página) */
+@media (max-width: 800px) {
+  body .tech-sidebar nav { position: static !important; inset: auto !important; box-shadow: none !important; max-height: calc(100dvh - 76px); }
+  body .tech-sidebar nav > a.is-active,
+  body .tech-grupo__boton.is-active { box-shadow: none; }
+}
+
+/* Submenú abierto: cada opción en una sola línea y botones algo más
+   bajos, para que todo entre sin deslizar */
+@media (min-width: 801px) {
+  body .tech-sidebar .tech-sub { margin-left: 8px; padding-left: 4px; }
+  body .tech-sidebar .tech-sub a { padding-left: 15px; padding-right: 0; font-size: clamp(11.5px, 1.7vh, 12.5px); white-space: nowrap; letter-spacing: -0.01em; }
+  body .tech-sidebar:has(.tech-grupo.is-open) nav { gap: 2px !important; }
+  body .tech-sidebar:has(.tech-grupo.is-open) nav > a,
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-grupo__boton { padding-block: clamp(2px, 0.6vh, 6px) !important; }
+  body .tech-sidebar:has(.tech-grupo.is-open) .barra-icono { width: clamp(24px, 3.8vh, 30px); height: clamp(24px, 3.8vh, 30px); }
+}
+
+/* Solo en pantallas extremadamente bajas se permite desplazar la barra */
+@media (min-width: 801px) and (max-height: 470px) {
+  body .tech-sidebar { overflow-y: auto !important; }
+}
+
+/* ==========================================================================
+   LOGO ANIMADO EN VECTOR
+   Reemplaza al GIF/WebP de 15 cuadros por segundo. Solo giran los brazos, y
+   al ser una capa que rota, se mueve a la fluidez de la pantalla.
+   ========================================================================== */
+.logo-vivo { position: relative; display: block; width: 100%; }
+.logo-vivo > img { width: 100%; height: auto; }
+
+/* La barra anula animaciones con movimiento reducido; fuera de eso, gira */
+body .tech-mark .tech-mark__word { display: block !important; width: 88% !important; height: auto !important; }
+
+/* En pantallas bajas o con un submenú abierto: logo y nombre en una línea,
+   siempre visibles */
+@media (min-width: 801px) {
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-mark { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-mark .logo-vivo { flex: none; width: 42px; }
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-mark .tech-mark__word { width: 118px !important; }
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-line { margin-block: 6px; }
+}
+@media (min-width: 801px) and (max-height: 700px) {
+  body .tech-mark { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+  body .tech-mark .logo-vivo { flex: none; width: 46px; }
+  body .tech-mark .tech-mark__word { width: 124px !important; }
+}
+@media (min-width: 801px) and (max-height: 560px) {
+  body .tech-sidebar { padding-block: 8px; }
+  body .tech-mark .logo-vivo,
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-mark .logo-vivo { width: 32px; }
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-line { display: none; }
+}
+@media (max-width: 800px) {
+  body .tech-mark { display: flex; align-items: center; gap: 10px; width: auto; }
+  body .tech-mark .logo-vivo { flex: none; width: 42px; }
+  body .tech-mark .tech-mark__word { width: 104px !important; }
+}
+
+/* ==========================================================================
+   OPCIONES MÁS GRANDES · crecen con el alto de la pantalla, con tope para
+   que no queden toscas
+   ========================================================================== */
+@media (min-width: 801px) {
+  :root { --sidebar-w: 264px; }
+  body { grid-template-columns: 264px minmax(0, 1fr) !important; }
+  body .tech-sidebar { width: 264px !important; }
+  body .tech-mark .logo-vivo { max-width: 118px; margin-inline: auto; }
+
+  body .tech-sidebar nav { gap: clamp(3px, 1.2vh, 12px) !important; }
+  body .tech-sidebar nav > a,
+  body .tech-sidebar .tech-grupo__boton { gap: 13px; padding-block: clamp(4px, 1.15vh, 11px) !important; font-size: clamp(15px, 2.1vh, 17.5px) !important; }
+  body .tech-sidebar .barra-icono { width: clamp(28px, 4.5vh, 40px); height: clamp(28px, 4.5vh, 40px); border-radius: 12px; }
+  body .tech-sidebar .barra-icono svg { width: 55%; height: 55%; }
+
+  /* Submenús: letra y viñetas más grandes */
+  body .tech-sidebar .tech-sub { margin-left: 12px; }
+  body .tech-sidebar .tech-sub a { padding: clamp(2px, 0.75vh, 8px) 0 clamp(2px, 0.75vh, 8px) 20px; font-size: clamp(12px, 1.8vh, 13.8px) !important; }
+  body .tech-sidebar .tech-sub a::before { left: 5px; width: 8px; height: 8px; margin-top: -4px; opacity: 0.75; background: #FFD600; }
+  body .tech-sidebar .tech-sub a:hover::before,
+  body .tech-sidebar .tech-sub a.elegido::before { transform: scale(1.3); opacity: 1; }
+
+  /* Con un submenú abierto se compacta para que entre todo */
+  body .tech-sidebar:has(.tech-grupo.is-open) nav { gap: clamp(2px, 0.5vh, 6px) !important; }
+  body .tech-sidebar:has(.tech-grupo.is-open) nav > a,
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-grupo__boton { padding-block: clamp(2px, 0.65vh, 7px) !important; font-size: clamp(14px, 1.95vh, 16px) !important; }
+  body .tech-sidebar:has(.tech-grupo.is-open) .barra-icono { width: clamp(24px, 3.7vh, 32px); height: clamp(24px, 3.7vh, 32px); }
+
+  /* El punto que late, al pie de la barra */
+}
+
+@media (min-width: 801px) {
+  /* Nombres en una sola línea y el alto sobrante repartido entre las opciones */
+  body .tech-sidebar nav > a,
+  body .tech-sidebar .tech-grupo__boton { white-space: nowrap; }
+  body .tech-sidebar:not(:has(.tech-grupo.is-open)) nav { gap: clamp(3px, 1.55vh, 15px) !important; }
+  body .tech-sidebar:not(:has(.tech-grupo.is-open)) nav > a,
+  body .tech-sidebar:not(:has(.tech-grupo.is-open)) .tech-grupo__boton { padding-block: clamp(4px, 1.4vh, 13px) !important; }
+  /* Logo en línea con el nombre: juntos y centrados */
+  body .tech-sidebar:has(.tech-grupo.is-open) .tech-mark .logo-vivo { margin-inline: 0; }
+}
+@media (min-width: 801px) and (max-height: 700px) {
+  body .tech-sidebar .tech-mark .logo-vivo { margin-inline: 0; }
+}
+
+/* Aire a la derecha para el nombre de curso más largo */
+@media (min-width: 801px) {
+  body .tech-sidebar .tech-sub { margin-left: 6px; }
+  body .tech-sidebar .tech-sub a { padding-left: 18px; letter-spacing: -0.015em; }
+}

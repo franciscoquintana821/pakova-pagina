@@ -1,0 +1,12 @@
+/* Colores y tipografías de marca (antes los agregaba principal.js). Va último a propósito. */
+:root{--ink:#000000;--yellow:#ffd600;--paper:#121212;--muted:#ffffff;--line:rgba(255, 255, 255, 0.14)}
+body{background:#121212;color:#fff;font-family:'Poppins',Arial,sans-serif}
+h1{font-family:'Montserrat',Arial,sans-serif;font-size:clamp(32px,4.7vw,58px);font-weight:700;letter-spacing:-1.5px}
+h2{font-family:'Montserrat',Arial,sans-serif;font-size:clamp(30px,3.4vw,36px);font-weight:700;letter-spacing:-1px}
+h3{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:700}
+header{background:#121212;border-color:rgba(255, 255, 255, 0.14)}
+nav a,.nav-cta{color:#fff}
+.section-heading>p,.feature-card p,.next-card p{color:#ffffff}
+.manifesto{background:#ffd600;color:#000}
+footer{background:#000;color:#fff;border-top:1px solid rgba(255, 255, 255, 0.14)}
+footer p,footer a,footer small{color:#ffffff}
