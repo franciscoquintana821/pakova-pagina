@@ -1,0 +1,80 @@
+/* ==========================================================================
+   PORTADA MÁS COMPACTA · Inicio en una pantalla y Cursos con pestañas
+   ========================================================================== */
+
+/* ---------- Inicio ---------- */
+@media (min-width: 801px) {
+  body .pk-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 340px) !important;
+    align-items: center !important;
+    gap: clamp(24px, 3vw, 48px) !important;
+    min-height: calc(100vh - 160px) !important;
+    padding: clamp(24px, 4vh, 48px) 5% !important;
+  }
+  body .pk-hero__copy { max-width: none !important; width: 100%; justify-items: start !important; text-align: left !important; }
+  body .pk-hero .pk-hero__title {
+    max-width: 19em;
+    margin: 0 0 clamp(14px, 2.4vh, 26px) !important;
+    font-size: clamp(30px, min(3.1vw, 6vh), 50px) !important;
+    line-height: 1.14 !important;
+    text-align: left !important;
+    text-wrap: balance;
+  }
+  body .pk-hero__list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(7px, 1.4vh, 14px) 20px !important;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 0 clamp(18px, 3vh, 30px) !important;
+  }
+  body .pk-hero__list li { margin: 0 !important; font-size: clamp(14px, 1.2vw, 17px) !important; line-height: 1.3; }
+  body .pk-hero__brand { max-width: 340px !important; justify-self: center !important; }
+  body .manifesto { padding-block: 14px !important; }
+}
+
+@media (max-width: 800px) {
+  body .pk-hero__list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; }
+  body .pk-hero__list li { font-size: 13.5px !important; line-height: 1.3; text-align: left; }
+  body .pk-hero__brand { max-width: 160px !important; }
+}
+
+/* ---------- Cursos ---------- */
+body .pk-cursos { padding-top: clamp(28px, 5vh, 52px) !important; padding-bottom: clamp(28px, 5vh, 52px) !important; }
+body .pk-cursos .pk-head { margin-bottom: 18px; align-items: center; }
+body .pk-cursos .pk-head__title { font-size: clamp(26px, 2.7vw, 40px) !important; line-height: 1.12 !important; }
+@media (min-width: 1101px) {
+  body .pk-cursos .pk-head { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+
+.cursos-pestanas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 8px; }
+body .cursos-pestanas button {
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 214, 0, 0.35);
+  border-radius: 999px;
+  background: #121212;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+body .cursos-pestanas button:hover { border-color: #FFD600; transform: translateY(-2px); }
+body .cursos-pestanas button[aria-selected="true"] { background: #FFD600; border-color: #FFD600; color: #000000; box-shadow: 0 10px 24px rgba(255, 214, 0, 0.22); }
+
+body .pk-cursos .cursos-oculto { display: none !important; }
+body .pk-cursos .cursos-panel { animation: cursos-entra 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes cursos-entra { from { opacity: 0; translate: 0 16px; } }
+body .pk-cursos .pk-acc.cursos-panel,
+body .pk-cursos .pk-next.cursos-panel { margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body .pk-cursos .cursos-panel { animation: none; }
+}
+
+/* Aire alrededor del abanico: separado de las pestañas, de las flechas y de
+   "Próximos cursos" */
+body .cursos-pestanas { margin-bottom: clamp(30px, 5vh, 52px); }
+body .pk-cursos .pk-slider__arrow,
+body .pk-cursos .pk-slider__status { margin-top: 22px; }
+body .pk-cursos .pk-next.cursos-panel { margin-top: 36px; }

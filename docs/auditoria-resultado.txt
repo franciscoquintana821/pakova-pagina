@@ -1,0 +1,158 @@
+Reglas CSS leídas: 3502 en 29 archivos
+
+==============================================================================
+1. ARCHIVOS SIN USO Y RUTAS ROTAS
+==============================================================================
+Imágenes y fuentes que ningún archivo usa: 0
+
+Rutas que apuntan a archivos que no existen: 7
+   ../../fonts/graphik-medium-web.woff2   <- css/general/ajustes.css
+   ../../fonts/graphik-regular-web.woff2   <- css/general/ajustes.css
+   ../../fonts/graphik-semibold-web.woff2   <- css/general/ajustes.css
+   img/comunidad/alumnos_antartida.avif   <- index.html
+   img/comunidad/alumnos_creciendo.avif   <- index.html
+   img/comunidad/alumnos_empalme_norte.avif   <- index.html
+   img/comunidad/alumnos_san_martin.avif   <- index.html
+
+Archivos .css/.js que ningún HTML enlaza: 0 []
+
+==============================================================================
+2. CSS: REGLAS QUE NO PUEDEN APLICARSE A NADA
+==============================================================================
+archivo                                    reglas  muertas
+css/componentes/barra-lateral.css             123        0
+css/componentes/barra-patitas.css             100        0
+css/componentes/logo.css                       14        0
+css/componentes/pie.css                        48        0
+css/componentes/visor-medios.css               82        0
+css/componentes/whatsapp.css                    9        0
+css/cursos/alfabetizacion-digital.css         290        0
+css/cursos/english-for-qa.css                 288        0
+css/cursos/habilidades-blandas.css            281        0
+css/cursos/programacion-web-inicial.css       292        0
+css/cursos/testing-qa-automation.css          291        0
+css/cursos/testing-qa-manual.css              286        0
+css/cursos/testing-qa-videojuegos.css         291        0
+css/general/ajustes.css                       106        0
+css/general/base.css                           38        0
+css/general/celular.css                        35        0
+css/general/marca.css                          11        0
+css/general/portada-compacta.css               25        0
+css/general/principal.css                     168        0
+css/general/tipografia.css                      5        0
+css/secciones/accenture.css                    33        0
+css/secciones/aliados.css                      40        0
+css/secciones/comunidad.css                    75        0
+css/secciones/cursos-tipografia.css            39        0
+css/secciones/cursos.css                      209        0
+css/secciones/equipo.css                       47        0
+css/secciones/portada.css                     143        0
+css/secciones/prensa-eventos.css               65        0
+css/secciones/recorrido.css                    68        0
+TOTAL de reglas muertas: 0
+
+css/cursos/alfabetizacion-digital.css
+   clases/ids huérfanos: temario__num
+css/cursos/english-for-qa.css
+   clases/ids huérfanos: temario__num
+css/cursos/habilidades-blandas.css
+   clases/ids huérfanos: modulo__num, modulo__texto, temario__nav, temario__num
+css/cursos/programacion-web-inicial.css
+   clases/ids huérfanos: temario__num
+css/cursos/testing-qa-automation.css
+   clases/ids huérfanos: temario__num
+css/cursos/testing-qa-manual.css
+   clases/ids huérfanos: temario__num
+css/cursos/testing-qa-videojuegos.css
+   clases/ids huérfanos: temario__num
+css/general/ajustes.css
+   clases/ids huérfanos: intent-nav, nav-cta, pk-prensa__btn, pk-prensa__cuenta, pk-prensa__ejemplo, pk-prensa__proximo, pk-prensa__sello, pk-prensa__talon, pk-prensa__tipo, pk-sumate__badge, text-link, wordmark
+css/general/base.css
+   clases/ids huérfanos: feature-card, intent-nav, next-card, tech-pulse, wordmark, yellow
+css/general/celular.css
+   clases/ids huérfanos: pk-hero__dots
+css/general/marca.css
+   clases/ids huérfanos: feature-card, nav-cta, next-card
+css/general/principal.css
+   clases/ids huérfanos: intent-nav, pk-sumate__item, pk-sumate__menu, wordmark
+css/secciones/cursos.css
+   clases/ids huérfanos: light-mode
+
+Detalle de reglas muertas (archivo:línea  selector):
+
+==============================================================================
+3. CLASES QUE SE USAN EN HTML/JS Y NO TIENEN NINGUNA REGLA CSS
+==============================================================================
+Total: 1
+   rc-parada                          index.html                                   sin uso aparente
+
+==============================================================================
+4. CSS: REGLAS REPETIDAS, SELECTORES EN VARIOS ARCHIVOS Y !important
+==============================================================================
+Reglas idénticas repetidas (sin contar los CSS de cursos): 0 grupos
+
+Selectores definidos en 3 o más archivos distintos: 9
+    14 reglas en 3 archivos: body .tech-sidebar
+    14 reglas en 3 archivos: body .tech-sidebar .tech-sub a
+    14 reglas en 3 archivos: body .tech-sidebar .tech-sub
+    14 reglas en 7 archivos: :root
+    14 reglas en 3 archivos: .tech-sidebar
+    13 reglas en 5 archivos: body
+    10 reglas en 3 archivos: header
+     6 reglas en 3 archivos: footer
+     4 reglas en 3 archivos: body .tech-sidebar ~ header
+
+!important: 536 de 10868 declaraciones. Los que más usan:
+     96 de  495  css/general/principal.css
+     80 de  309  css/componentes/barra-lateral.css
+     70 de  393  css/general/ajustes.css
+     58 de  400  css/secciones/portada.css
+     49 de  160  css/componentes/barra-patitas.css
+     34 de  177  css/componentes/pie.css
+     30 de   68  css/general/portada-compacta.css
+     24 de  166  css/secciones/equipo.css
+
+@font-face declarados por archivo (las mismas 6 fuentes se repiten): {'ajustes.css': 3, 'cursos.css': 6, 'programacion-web-inicial.css': 6, 'testing-qa-videojuegos.css': 6, 'habilidades-blandas.css': 6, 'testing-qa-manual.css': 6, 'english-for-qa.css': 6, 'testing-qa-automation.css': 6, 'alfabetizacion-digital.css': 6}
+
+==============================================================================
+5. CSS DE LOS CURSOS: CUÁNTO SE REPITE ENTRE LAS 7 PÁGINAS
+==============================================================================
+Reglas distintas en total: 396   idénticas en los 7 archivos: 213 (53%)
+Peso de css/cursos/: 297 KB
+   alfabetizacion-digital.css       reglas propias (solo en este curso):   0 de 307   43 KB
+   english-for-qa.css               reglas propias (solo en este curso):   0 de 305   42 KB
+   habilidades-blandas.css          reglas propias (solo en este curso):  81 de 299   40 KB
+   programacion-web-inicial.css     reglas propias (solo en este curso):   3 de 309   43 KB
+   testing-qa-automation.css        reglas propias (solo en este curso):   0 de 308   42 KB
+   testing-qa-manual.css            reglas propias (solo en este curso):   0 de 303   42 KB
+   testing-qa-videojuegos.css       reglas propias (solo en este curso):   1 de 308   42 KB
+
+==============================================================================
+6. JAVASCRIPT: CÓDIGO SIN USO Y BÚSQUEDAS QUE NO ENCUENTRAN NADA
+==============================================================================
+Funciones o variables cuyo nombre aparece una sola vez en todo el proyecto: 0
+
+Ids que el JS busca y no existen en ningún HTML:
+   (ninguno)
+
+Clases que el JS busca (querySelector/closest/matches) y no existen en el HTML:
+   (ninguna)
+
+==============================================================================
+7. HTML: BLOQUES QUE SE REPITEN
+==============================================================================
+Líneas largas idénticas en las 7 páginas de curso: 41
+Líneas largas repetidas dentro de index.html: 1
+   index.html                              69 KB  style="" en línea:  18   <script> en línea: 0
+   cursos/alfabetizacion-digital.html      24 KB  style="" en línea:   0   <script> en línea: 0
+   cursos/english-for-qa.html              27 KB  style="" en línea:   0   <script> en línea: 0
+   cursos/habilidades-blandas.html         37 KB  style="" en línea:   0   <script> en línea: 0
+   cursos/programacion-web-inicial.html    30 KB  style="" en línea:   0   <script> en línea: 0
+   cursos/testing-qa-automation.html       32 KB  style="" en línea:   0   <script> en línea: 0
+   cursos/testing-qa-manual.html           30 KB  style="" en línea:   0   <script> en línea: 0
+   cursos/testing-qa-videojuegos.html      26 KB  style="" en línea:   0   <script> en línea: 0
+
+Veces que se repite cada tipo de bloque escrito a mano en index.html:
+   integrantes del equipo: 14
+   paradas del Recorrido: 8
+   enlaces a un curso (lista del inicio + pie de página): 14

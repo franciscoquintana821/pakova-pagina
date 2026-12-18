@@ -1,0 +1,46 @@
+/* ==========================================================================
+   TIPOGRAFÍAS DE PAKOVA · se aplica en la portada y en las páginas de curso
+     T1  Montserrat Black (900)  títulos
+     T2  Bebas Neue              antetítulos y cifras (no tiene negrita)
+     T3  Poppins                 texto
+   ========================================================================== */
+
+/* ---------- T1 · Montserrat Black ---------- */
+body h1, body h2, body h3, body h4,
+body h1 span, body h2 span, body h3 span,
+body .titulo__palabra,
+body .modulo__prefijo,
+body .temario__nav a,
+body .temario__nav a b,
+body .filas dt,
+body #recorrido .rc-name,
+body .org-panel__name,
+body .pk-equipo__textos .pk-equipo__titulo {
+  font-family: "Montserrat", "Archivo Black", sans-serif !important;
+  font-weight: 900 !important;
+}
+
+/* ---------- T2 · Bebas Neue, siempre en peso normal ---------- */
+body .pk-equipo__textos .pk-equipo__eyebrow,
+body .pk-equipo__caras span {
+  font-family: "Bebas Neue", sans-serif !important;
+  font-weight: 400 !important;
+}
+
+/* ---------- T3 · Poppins: frases destacadas y nombres ---------- */
+body .pk-qs__card .pk-qs__card-lead,
+body .pk-equipo__persona .pk-equipo__nombre {
+  font-family: "Poppins", Arial, sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Bloque de Accenture: mismas tipografías que el resto ---------- */
+body .pk-acc,
+body .pk-acc *,
+body .tech-sidebar .tech-sub .tech-sub__accenture {
+  font-family: "Poppins", Arial, sans-serif !important;
+}
+body .pk-acc h3 {
+  font-family: "Montserrat", "Archivo Black", sans-serif !important;
+  font-weight: 900 !important;
+}

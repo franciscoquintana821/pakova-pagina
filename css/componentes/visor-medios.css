@@ -1,0 +1,111 @@
+/* Visor de fotos y videos (ventana emergente). Lo abre una foto del carrusel
+   de Prensa y Eventos. Lógica: visor-medios.js.
+   Paleta: #000, #121212, #FFD600, #FFF */
+/* ---- Ventana emergente ----
+   Fondo traslúcido (vidrio esmerilado): se alcanza a ver la página detrás.
+   Tipografías del sitio: títulos Montserrat Black, textos Poppins, antetítulos
+   y cifras Bebas Neue. Animación de entrada: la misma de las tarjetas del
+   sitio (sube, se agranda un poco y aparece, en 0,5 s). */
+html.pk-gal-abierta { overflow: hidden; }
+body > dialog.pk-gal__modal { position: fixed; inset: 0; width: min(940px, calc(100vw - 24px)); max-width: none; height: fit-content; max-height: calc(100dvh - 24px); margin: auto !important; padding: 0 !important; border: 1px solid rgba(255, 214, 0, 0.35); border-radius: 22px; overflow: auto; color: #fff; font-family: "Poppins", Arial, sans-serif;
+  background: rgba(18, 18, 18, 0.52) !important; -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; }
+body > dialog.pk-gal__modal[open] { display: flex; flex-direction: column; animation: pk-gal-in 0.5s ease both; }
+body > dialog.pk-gal__modal[open]::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: pk-gal-fondo 0.4s ease both; }
+@keyframes pk-gal-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes pk-gal-fondo { from { opacity: 0; } }
+.pk-gal__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.25); }
+.pk-gal__top .pk-gal__tit { display: grid; gap: 3px; min-width: 0; margin-right: auto; }
+/* Isotipo de Pakova: es un SVG (vector), así que no se pixela a ningún tamaño. Su animación viene de logo.css */
+.pk-gal__logo { flex: none; width: 56px; margin-right: 6px; }
+@media (max-width: 800px) { .pk-gal__logo { width: 44px; } }
+.pk-gal__tipo { color: #ffd600; font: 400 15px/1 "Bebas Neue", Impact, sans-serif !important; letter-spacing: 0.1em; text-transform: uppercase; }
+.pk-gal__mt { font-family: "Montserrat", "Archivo Black", sans-serif !important; font-weight: 900 !important; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.15; }
+.pk-gal__ml { color: rgba(255, 255, 255, 0.8); font: 400 13px/1.3 "Poppins", Arial, sans-serif; }
+.pk-gal__x, .pk-gal__flecha { display: grid; place-items: center; flex: none; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: #ffd600; color: #121212; cursor: pointer; transition: transform 0.2s; }
+.pk-gal__x:hover, .pk-gal__flecha:hover { transform: scale(1.1); }
+.pk-gal__x:focus-visible, .pk-gal__flecha:focus-visible, .pk-gal__mini button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pk-gal__x svg, .pk-gal__flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pk-gal__top, .pk-gal__fecha, .pk-gal__info, .pk-gal__pie { flex: none; } /* el texto nunca queda tapado */
+.pk-gal__visor { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 180px; background: rgba(0, 0, 0, 0.55); }
+.pk-gal__pista { display: flex; flex: 0 1 auto; min-height: 0; height: min(528px, 56.25vw, 62dvh); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pk-gal__pista::-webkit-scrollbar { display: none; }
+.pk-gal__slide { flex: 0 0 100%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; margin: 0; padding: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+.pk-gal__slide iframe { width: min(100%, 900px); max-height: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); background: #000; }
+.pk-gal__slide img, .pk-gal__slide video { width: 100%; height: 100%; min-height: 0; object-fit: contain; animation: pk-gal-foto 0.5s ease both; }
+@keyframes pk-gal-foto { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+.pk-gal__flecha { position: absolute; top: 50%; z-index: 2; margin-top: -21px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
+.pk-gal__flecha--prev { left: 14px; }
+.pk-gal__flecha--next { right: 14px; }
+.pk-gal__pie { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.25); }
+.pk-gal__num { flex: none; color: #ffd600; font: 400 22px/1 "Bebas Neue", Impact, sans-serif !important; letter-spacing: 0.08em; }
+.pk-gal__mini { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.pk-gal__mini button { position: relative; flex: none; width: 64px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: rgba(18, 18, 18, 0.6); overflow: hidden; opacity: 0.6; cursor: pointer; transition: opacity 0.25s, transform 0.25s, border-color 0.25s; }
+.pk-gal__mini button:hover { opacity: 0.9; transform: translateY(-2px); }
+.pk-gal__mini button.is-on { border-color: #ffd600; opacity: 1; }
+.pk-gal__mini img { width: 100%; height: 100%; object-fit: cover; }
+.pk-gal__play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 14px; text-shadow: 0 0 6px #000; }
+.pk-gal__redes { display: flex; align-items: center; gap: 12px; margin-left: auto; flex: none; }
+.pk-gal__redes[hidden] { display: none; }
+.pk-gal__redes-txt { color: rgba(255, 255, 255, 0.9); font: 500 13px/1.2 "Poppins", Arial, sans-serif; text-align: right; }
+.pk-gal__redes-iconos { display: flex; gap: 8px; }
+.pk-gal__red { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; color: #fff; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+.pk-gal__red svg { width: 17px; height: 17px; fill: currentColor; }
+.pk-gal__red:hover, .pk-gal__red:focus-visible { background: #ffd600; border-color: #ffd600; color: #121212; transform: translateY(-2px); outline: none; }
+.pk-gal__modal.es-uno .pk-gal__flecha, .pk-gal__modal.es-uno .pk-gal__num, .pk-gal__modal.es-uno .pk-gal__mini { display: none; }
+@media (max-width: 800px) {
+  .pk-gal__pie { flex-wrap: wrap; }
+  .pk-gal__redes { width: 100%; justify-content: space-between; }
+  .pk-gal__pista { height: min(56.25vw, 48dvh); }
+  .pk-gal__visor { min-height: 0; }
+  .pk-gal__top { padding: 12px 14px; }
+  .pk-gal__info, .pk-gal__pie { padding: 12px 14px; }
+  .pk-gal__flecha { width: 38px; height: 38px; margin-top: -19px; }
+}
+@media (prefers-reduced-motion: reduce) { body > dialog.pk-gal__modal[open], body > dialog.pk-gal__modal[open]::backdrop, .pk-gal__slide img, .pk-gal__slide video { animation: none; } .pk-gal__mini button, .pk-gal__x, .pk-gal__flecha { transition: none; } }
+
+/* Botones de filtro de Prensa y Eventos: todos de la misma medida, en una fila
+   prolija bajo el título (en celular, dos columnas). */
+.pk-prensa__head .pk-prensa__filtros { grid-column: 1 / -1; justify-self: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; width: 100%; max-width: 600px; }
+.pk-prensa__head .pk-prensa__filtro { width: 100%; min-height: 44px; text-align: center; white-space: nowrap; }
+@media (max-width: 800px) { .pk-prensa__head .pk-prensa__filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Texto y botones del evento, debajo de las fotos */
+.pk-gal__info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.pk-gal__texto { flex: 1 1 260px; max-width: 62ch; margin: 0; color: rgba(255, 255, 255, 0.9); font: 400 14px/1.55 "Poppins", Arial, sans-serif; }
+.pk-gal__acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.pk-gal__acciones:empty { display: none; }
+/* Sin fotos ni videos: la fecha ocupa su lugar, como en la tarjeta */
+.pk-gal__modal .pk-gal__fecha { display: none; }
+.pk-gal__modal.sin-medios .pk-gal__fecha { display: grid; position: static; padding: 36px 20px; }
+.pk-gal__modal.sin-medios { width: min(640px, calc(100vw - 24px)) !important; }
+.pk-gal__modal.sin-medios .pk-gal__visor, .pk-gal__modal.sin-medios .pk-gal__num, .pk-gal__modal.sin-medios .pk-gal__mini { display: none; }
+
+/* Celular angosto: el título ocupa menos para dejarle lugar a la imagen */
+@media (max-width: 560px) {
+  .pk-gal__top { gap: 8px; }
+  .pk-gal__logo { width: 32px; margin-right: 0; }
+  .pk-gal__mt { font-size: 16px; line-height: 1.25; }
+  .pk-gal__x { width: 36px; height: 36px; }
+}
+.pk-gal__tipo:empty { display: none; }
+
+/* Encabezado y pie compactos: la imagen es la protagonista */
+.pk-gal__top { padding: 10px 18px; }
+.pk-gal__logo { width: 40px; margin-right: 0; }
+.pk-gal__top .pk-gal__tit { gap: 2px; }
+.pk-gal__tipo { font-size: 13px; }
+.pk-gal__mt { font-size: clamp(15px, 1.4vw, 18px); line-height: 1.3; }
+.pk-gal__ml { font-size: 12px; }
+.pk-gal__x { width: 36px; height: 36px; }
+.pk-gal__info { padding: 10px 18px; gap: 10px; }
+.pk-gal__texto { max-width: 72ch; font-size: 13px; line-height: 1.5; }
+.pk-gal__pie { padding: 8px 18px; }
+.pk-gal__red { width: 32px; height: 32px; }
+@media (max-width: 560px) {
+  .pk-gal__top { padding: 9px 12px; gap: 8px; }
+  .pk-gal__logo { width: 28px; }
+  .pk-gal__mt { font-size: 14px; }
+  .pk-gal__info, .pk-gal__pie { padding: 9px 12px; }
+}
+@media (max-width: 560px) { .pk-gal__mt { font-size: 13px; line-height: 1.3; } }

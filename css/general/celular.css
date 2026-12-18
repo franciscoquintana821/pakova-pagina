@@ -1,0 +1,64 @@
+/* ==========================================================================
+   AJUSTES PARA CELULAR (hasta 800 px). En computadora no cambia nada.
+   ========================================================================== */
+.qs-pestanas { display: none; }
+
+@media (max-width: 800px) {
+  /* ---------- 1. Botones flotantes: dos íconos que se apartan al deslizar */
+  body .pk-wa-float { width: 48px; height: 48px; right: 14px; bottom: 14px; }
+  body .pk-wa-float svg { width: 25px; height: 25px; }
+  body .pk-sumate { right: 72px !important; bottom: 14px !important; }
+  body .pk-sumate .pk-sumate__toggle { width: 48px; height: 48px; padding: 0 !important; gap: 0; justify-content: center; border-radius: 50%; }
+  body .pk-sumate .pk-sumate__toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body .pk-sumate .pk-sumate__toggle-icon { width: 36px; height: 36px; margin: 0; }
+  body .pk-wa-float, body .pk-sumate { transition: opacity 0.25s ease, translate 0.25s ease, visibility 0.25s; }
+  html.deslizando body .pk-wa-float,
+  html.deslizando body .pk-sumate { opacity: 0; visibility: hidden; translate: 0 24px; }
+
+  /* ---------- 2. "PAKOVA" una sola vez: la barra de arriba ---------- */
+  body .tech-sidebar ~ header { display: none !important; }
+  body .pk-hero .pk-hero__brand,
+  body .pk-hero .pk-hero__dots { display: none !important; }
+
+  /* ---------- 3. Portada: botones a la vista ---------- */
+  body .pk-hero { display: block !important; min-height: 0 !important; padding: 28px 20px 30px !important; }
+  body .pk-hero__copy { display: block !important; max-width: none !important; }
+  body .pk-hero .pk-hero__title { margin: 0 0 22px !important; font-size: clamp(27px, 8vw, 34px) !important; line-height: 1.18 !important; text-align: center; text-wrap: balance; }
+  body .pk-hero__list { margin: 0 0 24px !important; padding: 0; gap: 12px 12px !important; }
+
+  /* ---------- 5. Tarjetas de cursos más compactas ---------- */
+  body .pk-cursos .pk-grid .pk-course { padding: 18px; gap: 8px; }
+  body .pk-cursos .pk-grid .pk-course .pk-logo { width: 62px; height: 62px; }
+  body .pk-cursos .pk-grid .pk-course .pk-icon { width: 40px; height: 40px; }
+  body .pk-cursos .pk-grid .pk-course__title { font-size: 19px; margin: 0; }
+  body .pk-cursos .pk-grid .pk-course__text { margin: 0; font-size: 14px; line-height: 1.5; }
+  body .pk-cursos .pk-grid .pk-course .pk-actions { display: flex; flex-direction: row; gap: 8px; }
+  body .pk-cursos .pk-grid .pk-course .pk-actions .pk-btn { flex: 1; width: auto; min-height: 44px; padding: 10px 8px; font-size: 13px; text-align: center; }
+  body .pk-cursos .pk-head .pk-text { font-size: 15px; line-height: 1.55; }
+  body .cursos-pestanas { margin-bottom: 18px; }
+  body .pk-cursos .pk-slider__arrow,
+  body .pk-cursos .pk-slider__status { margin-top: 8px; }
+
+  /* ---------- 4a. Quiénes somos con pestañas ---------- */
+  body .qs-pestanas { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0 0 20px; }
+  body .qs-pestanas button { flex: 1 1 auto; padding: 10px 8px; font-size: 13px; }
+  body #historia .qs-oculto { display: none !important; }
+  body #historia { padding-top: 32px !important; }
+
+  /* ---------- 4b. Recorrido en carrusel ---------- */
+
+  /* ---------- 6. Submenú en una columna y con letra más grande ---------- */
+  body .tech-sidebar .tech-sub { grid-template-columns: 1fr !important; }
+  body .tech-sidebar .tech-sub a { padding: 7px 8px !important; font-size: 15.5px !important; line-height: 1.3; }
+}
+
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) {
+  body .pk-wa-float, body .pk-sumate { transition: none; }
+}
+
+@media (max-width: 800px) {
+  /* "Ver el curso" en una sola línea */
+  body .pk-cursos .pk-grid .pk-course .pk-actions .pk-btn { white-space: nowrap; gap: 5px; padding-inline: 6px; }
+  body .pk-cursos .pk-grid .pk-course .pk-actions .pk-btn:not(.pk-btn--ghost) { flex: 1.5; }
+  body .pk-cursos .pk-grid .pk-course .pk-actions .pk-btn .pk-svg { width: 15px; height: 15px; }
+}
